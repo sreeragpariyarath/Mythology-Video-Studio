@@ -1,0 +1,50 @@
+# Character sheets
+
+Status: **approved by the owner on 2026-11-28.** Draw from these sheets. Approval does not verify any **Convention** row.
+
+Sheets: [Rama](rama.md), [Sita](sita.md), [Lakshmana](lakshmana.md). Costume: exile (Panchavati).
+
+## Basis labels
+
+| Label | Meaning |
+|---|---|
+| **Text** | Stated on a translation page listed below |
+| **Convention** | Common in art, **not verified** |
+| **Choice** | Ours; not from any source |
+
+All hex colours, shapes and sizes are **Choice**, including where the attribute itself is **Text**.
+
+## Shared style
+
+| Item | Proposal |
+|---|---|
+| Heights (Rama = 100) | Rama 100, Lakshmana 97, Sita 91 |
+| Proportions | About 6.5 heads tall; slightly large head and eyes so faces read on a phone |
+| Line | One warm dark outline, `#3A2418`; flat colour with one shadow tone |
+| Eyes | Large lotus-petal shape, dark iris; same construction for all three, different brows |
+| Feet | Bare |
+| Respect | Calm, dignified poses and expressions; no comic distortion |
+
+No height for Sita or Lakshmana was found on the pages checked. Rama is "four cubits" (S35); the ratios are ours.
+
+## Sources
+
+Read on 2026-11-28 by an automated page reader. The readramayana pages mix summary and commentary and mostly show no verse numbers, so **Text** means "on that page", not checked against the Sanskrit.
+
+| Code | Page | Used for |
+|---|---|---|
+| S35 | [Sundara Kanda 35](https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424594.html), Shastri translation; Hanuman speaks | Appearance of Rama and Lakshmana |
+| AY37 | [Ayodhya Kanda 37](https://www.readramayana.com/kanda/ayodhya/37) | Bark dress; Sita's silk |
+| AY39 | [Ayodhya Kanda 39](https://www.readramayana.com/kanda/ayodhya/39) | Sita's ornaments |
+| AY52 | [Ayodhya Kanda 52](https://www.readramayana.com/kanda/ayodhya/52) | Matted hair, weapons |
+| AR8 | [Aranya Kanda 8](https://www.readramayana.com/kanda/aranya/8) | Bows, quivers, swords |
+| AR17 | [Aranya Kanda 17](https://www.readramayana.com/kanda/aranya/17) | Rama at Panchavati |
+| AR34 | [Aranya Kanda 34](https://www.readramayana.com/kanda/aranya/34); Shurpanakha speaks | Dress, bow, Sita |
+| AR46 | [Aranya Kanda 46](https://www.readramayana.com/kanda/aranya/46); Ravana sees Sita | Sita's silk and jewellery |
+
+S35, AR34 and AR46 describe moments after this episode. We apply them to the whole exile look.
+
+## Still open
+
+- No visual reference has been chosen (public-domain art or approved sketches).
+- Every **Convention** row needs a source before it can be called more than convention.
