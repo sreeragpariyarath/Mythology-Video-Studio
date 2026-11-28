@@ -1,6 +1,6 @@
 # Episode 001: पंचवटी की कुटिया
 
-Status: story and script approved by the owner on 2026-11-28 (build step 1 done). [Character sheets](../../docs/characters/README.md) approved on 2026-11-28 (step 2 done). Lakshmana drawn and art test approved on 2026-11-28 (step 3 done). Step 4 in progress: Rama drawn and approved on 2026-11-28, including the embrace with Lakshmana's back view. Next: draw Sita.
+Status: story and script approved by the owner on 2026-11-28 (build step 1 done). [Character sheets](../../docs/characters/README.md) approved on 2026-11-28 (step 2 done). Lakshmana drawn and art test approved on 2026-11-28 (step 3 done). Step 4 done: Rama drawn and approved on 2026-11-28, including the embrace with Lakshmana's back view. Sita drawn and approved on 2026-11-28 (output/art-test/sita/Sheet.png). Next: step 5, voice test.
 
 - Length: about 70 seconds, 1080x1920, 30 fps
 - Cast: Rama, Sita, Lakshmana

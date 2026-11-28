@@ -7,7 +7,7 @@ Hindi 9:16 story videos (60–90 s) on Indian mythological figures: 2D character
 ## Current state
 
 - The code is a copy of an informative-video pipeline. Mythology code is in `renderer/src/mythology/` (own entry `index.tsx`).
-- Lakshmana and Rama are drawn and approved (2026-11-28). Sita, settings and Hindi voice do not exist yet.
+- Lakshmana, Rama and Sita are drawn and approved (2026-11-28). Settings and Hindi voice do not exist yet.
 - `README.md` and `docs/PLAN.md` describe the old project. Do not follow them.
 
 ## Use few tokens
