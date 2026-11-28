@@ -1,6 +1,6 @@
 # Lakshmana (लक्ष्मण), exile
 
-Status: approved 2026-11-28. Labels and source codes: [README](README.md).
+Status: approved 2026-11-28, except the lower garment and belt: **changed and approved by the owner on 2026-11-29** ([dress change](README.md#dress-change-2026-11-29)). Labels and source codes: [README](README.md).
 
 | Attribute | Design | Basis |
 |---|---|---|
@@ -9,9 +9,10 @@ Status: approved 2026-11-28. Labels and source codes: [README](README.md).
 | Face | Youthful, a little sharper jaw than Rama; no beard or moustache | Choice. S35 says he resembles Rama in beauty |
 | Hair | Matted locks, black-brown `#2B1D16`, one simple round topknot | Text: matted hair (AY52). Single knot, to tell him apart from Rama: Choice |
 | Build | Lean and strong, a little narrower than Rama | Choice. Build not described on the pages checked |
-| Lower garment | Bark cloth, knee length, olive brown `#6F6238` | Text: bark (AY37, AY52). Colour, length: Choice |
+| Lower garment | Ankle-length olive-green dhoti (`#747535`) with layered curved folds and a hanging centre pleat; from behind the same, with a plain belt tuck | Choice (owner). **Departs from Text:** bark cloth (AY37, AY52) |
+| Belt | Olive, with a round muted-gold clasp and one smaller stud | Choice (owner) |
 | Upper garment | Narrow bark-cloth band across the chest | Choice |
-| Ornaments | One thin bead string; nothing else | Choice. None described |
+| Ornaments | One thin bead string; the belt clasp | Choice. None described |
 | Forehead | Smaller version of Rama's tilak | Convention |
 | Weapons | Plain wooden bow, quiver on the back, sword at the waist | Text: bow, quiver, sword (AY52, AR8). Plain wood: Choice |
 

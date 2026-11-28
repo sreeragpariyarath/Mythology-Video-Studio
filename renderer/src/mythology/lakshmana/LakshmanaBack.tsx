@@ -1,6 +1,7 @@
 import React from 'react';
 import { Cel, Ink } from '../shapes';
-import { ArmShape, ChestBand, ChestBandTop, type Curve, Leg, Lock, LowerCloth, Topknot } from './Lakshmana';
+import { ArmShape, ChestBand, ChestBandTop, type Curve, Leg, Lock, Topknot } from './Lakshmana';
+import { Belt, LowerCloth } from './Dhoti';
 import { type Arm, POSES } from './poses';
 
 /**
@@ -48,9 +49,7 @@ export const LakshmanaBack: React.FC<{ headTilt?: number; bob?: number; breath?:
           <Ink d="M 56,286 C 34,300 24,318 22,340" w={2} opacity={0.4} />
           <g transform="scale(-1 1)"><ChestBand /></g>
         </g>
-        {/* waist sash, without the front knot */}
-        <Cel fill="#8A7440" shade="#665429" d="M -60,436 C -20,448 20,448 60,436 L 63,466 C 22,480 -22,480 -63,466 Z" />
-        <Ink d="M -56,452 C -20,464 20,464 56,452" w={2} color="#453B1F" />
+        <Belt back />
         <g transform={`translate(0 ${lift})`}>
           <g transform="scale(-1 1)"><ChestBandTop /></g>
           <g transform={`rotate(${headTilt} 0 205)`}>

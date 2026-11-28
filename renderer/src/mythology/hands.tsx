@@ -108,3 +108,21 @@ export const JoinedHands: React.FC<{ skin: Skin }> = ({ skin }) => (
     ))}
   </g>
 );
+
+/** `side` is the screen side of the arm; the palm reaches from the wrist towards the middle. */
+type Support = { skin: Skin; side: -1 | 1; wrist: { x: number; y: number } };
+
+/** Palm under a held plate, drawn behind it. */
+export const SupportBack: React.FC<Support> = ({ skin, side, wrist }) => (
+  <Cel {...skin} line={2.6} d={capsule(wrist, 12.5, pt(wrist.x - side * 18, wrist.y + 3), 14)} />
+);
+
+/** Fingers curling up over the front of the plate. */
+export const SupportFront: React.FC<Support> = ({ skin, side, wrist }) => (
+  <g transform={`translate(${wrist.x} ${wrist.y}) scale(${side} 1)`}>
+    <Cel {...skin} light={[-2, -3]} line={2.4} d={capsule(pt(0, 3), 12.5, pt(-14, 6), 11)} />
+    {[-30, -19, -8, 3].map((x, i) => (
+      <Cel key={x} {...skin} light={[-2, -2]} line={2} d={capsule(pt(x + 5, 9), 6.2, pt(x, -9 - (i === 1 || i === 2 ? 4 : 0)), 4.8)} />
+    ))}
+  </g>
+);

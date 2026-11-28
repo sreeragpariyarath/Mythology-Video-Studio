@@ -1,6 +1,8 @@
 import React from 'react';
 import { Brow, EXPRESSIONS, type Expression, LotusEye, Mouth } from '../face';
-import { GripBack, GripFront, JoinedHands, OpenHand, PointHand, RelaxedHand, type Skin } from '../hands';
+import { GripBack, GripFront, JoinedHands, OpenHand, PointHand, RelaxedHand, SupportBack, SupportFront, type Skin } from '../hands';
+import { OfferingTray } from '../scenery/Offering';
+import { Belt, LowerCloth } from './Dhoti';
 import { along, capsule, Cel, chain, Ink, OUTLINE, type Pt, pt } from '../shapes';
 import { type Arm, type Pose, POSES } from './poses';
 
@@ -88,53 +90,6 @@ export const Leg: React.FC<{ side: -1 | 1; step: number; skin?: Skin; back?: boo
     </g>
   );
 };
-
-export type ClothTones = { fill: string; shade: string; light: string; dark: string };
-const OLIVE: ClothTones = { ...BARK, light: BARK_LIGHT, dark: BARK_DARK };
-
-export const LowerCloth: React.FC<{ leftStep: number; rightStep: number; tones?: ClothTones }> = ({ leftStep, rightStep, tones = OLIVE }) => {
-  const l = { x: -39 - leftStep * 5, y: 724 - leftStep * 20 };
-  const r = { x: 39 + rightStep * 5, y: 724 - rightStep * 20 };
-  const shape = [
-    'M -57,442 L 57,442',
-    `C 74,472 82,520 ${r.x + 40},${r.y - 4}`,
-    `L ${r.x + 24},${r.y + 7} L ${r.x + 8},${r.y} L ${r.x - 10},${r.y + 11} L ${r.x - 29},${r.y + 2}`,
-    'C 8,660 5,625 0,596 C -5,625 -8,660',
-    `${l.x + 29},${l.y + 2} L ${l.x + 10},${l.y + 11} L ${l.x - 8},${l.y} L ${l.x - 24},${l.y + 7} L ${l.x - 40},${l.y - 4}`,
-    'C -82,520 -74,472 -57,442 Z',
-  ].join(' ');
-  return (
-    <g>
-      <Cel fill={tones.fill} shade={tones.shade} light={[-10, -3]} d={shape} />
-      {/* bark grain */}
-      {([-1, 1] as const).map((s) => {
-        const k = s === -1 ? l : r;
-        return (
-          <g key={s}>
-            <Ink d={`M ${s * 42},482 C ${s * 56},560 ${k.x + s * 20},630 ${k.x + s * 18},${k.y - 18}`} w={2.4} color={tones.dark} />
-            <Ink d={`M ${s * 27},530 C ${s * 31},590 ${k.x},650 ${k.x - s * 3},${k.y - 8}`} w={2} color={tones.dark} />
-            <Ink d={`M ${s * 58},530 L ${s * 63},585`} w={3} color={tones.light} />
-            <Ink d={`M ${k.x + s * 5},${k.y - 80} L ${k.x + s * 7},${k.y - 35}`} w={3} color={tones.light} />
-            <Ink d={`M ${k.x - s * 15},${k.y - 55} L ${k.x - s * 14},${k.y - 22}`} w={2} color={tones.light} />
-          </g>
-        );
-      })}
-      {/* front fold */}
-      <Cel fill={tones.fill} shade={tones.shade} line={2.4} d="M -20,462 L 22,462 C 24,520 20,580 14,638 L 3,622 L -8,646 C -17,580 -22,520 -20,462 Z" />
-      <Ink d="M -6,486 C -8,540 -6,580 -6,616" w={2} color={tones.dark} />
-      <Ink d="M 8,480 L 8,560" w={2.6} color={tones.light} />
-    </g>
-  );
-};
-
-export const Sash: React.FC<{ fill?: string; shade?: string }> = ({ fill = '#8A7440', shade = '#665429' }) => (
-  <g>
-    <Cel fill={fill} shade={shade} d="M -60,436 C -20,448 20,448 60,436 L 63,466 C 22,480 -22,480 -63,466 Z" />
-    <Ink d="M -56,452 C -20,464 20,464 56,452" w={2} color={BARK_DARK} />
-    <Cel fill={fill} shade={shade} line={2.4} d="M -38,466 C -46,492 -52,512 -50,536 L -32,528 C -30,505 -28,485 -22,470 Z" />
-    <Cel fill={fill} shade={shade} line={2.4} d={capsule(pt(-36, 462), 13, pt(-27, 466), 12)} />
-  </g>
-);
 
 const Torso: React.FC = () => (
   <g>
@@ -369,6 +324,7 @@ export const Lakshmana: React.FC<LakshmanaProps> = ({
   const right = armJoints(1, pose.right);
   const left = armJoints(-1, pose.left);
   const joinedHands = pose.left.shape === 'joined' && pose.right.shape === 'joined';
+  const carrying = pose.left.shape === 'support' && pose.right.shape === 'support';
   return (
     <g>
       <g transform={`translate(0 ${pose.bob * 0.4})`}>
@@ -384,7 +340,7 @@ export const Lakshmana: React.FC<LakshmanaProps> = ({
           {armed && <QuiverStrap />}
           <ChestBand />
         </g>
-        <Sash />
+        <Belt />
         {armed && <Sword />}
         <g transform={`translate(0 ${lift})`}>
           {/* neck */}
@@ -408,6 +364,15 @@ export const Lakshmana: React.FC<LakshmanaProps> = ({
               <GripBack skin={SKIN} wrist={right.wrist} grip={right.grip} />
               {armed && <g transform={`translate(${right.grip.x} ${right.grip.y})`}><Bow /></g>}
               <GripFront skin={SKIN} grip={right.grip} />
+            </>
+          )}
+          {carrying && (
+            <>
+              <SupportBack skin={SKIN} side={-1} wrist={left.wrist} />
+              <SupportBack skin={SKIN} side={1} wrist={right.wrist} />
+              <OfferingTray x={(left.wrist.x + right.wrist.x) / 2} y={(left.wrist.y + right.wrist.y) / 2 + 4} />
+              <SupportFront skin={SKIN} side={-1} wrist={left.wrist} />
+              <SupportFront skin={SKIN} side={1} wrist={right.wrist} />
             </>
           )}
           {joinedHands && (

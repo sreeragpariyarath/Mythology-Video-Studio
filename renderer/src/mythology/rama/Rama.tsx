@@ -2,11 +2,13 @@ import React from 'react';
 import { Brow, type Expression, LotusEye, Mouth } from '../face';
 import { GripBack, GripFront } from '../hands';
 import {
-  ArmShape, armRig, Beads, Bow, BowString, type Curve, Leg, Lock, LowerCloth, Quiver, QuiverStrap, Sash, Sword,
+  ArmShape, armRig, Beads, Bow, BowString, type Curve, Leg, Lock, Quiver, QuiverStrap, Sword,
 } from '../lakshmana/Lakshmana';
+import { Belt, LowerCloth, SAFFRON, SAFFRON_BELT } from '../lakshmana/Dhoti';
 import type { Pose } from '../lakshmana/poses';
 import { along, Cel, Ink, type Pt, pt } from '../shapes';
 import { RAMA_EXPRESSIONS, RAMA_POSES } from './poses';
+import { Uttariya, UttariyaShoulder, UttariyaTail } from './Uttariya';
 
 /**
  * Rama, exile costume. Approved sheet: docs/characters/rama.md.
@@ -17,9 +19,6 @@ import { RAMA_EXPRESSIONS, RAMA_POSES } from './poses';
 export const LAKSHMANA_SCALE = 0.97;
 
 const SKIN = { fill: '#5F7F99', shade: '#47637C' };
-const BARK = { fill: '#9A7447', shade: '#765530', light: '#BB975F', dark: '#5C4022' };
-const HIDE = { fill: '#33281F', shade: '#1F1812' };
-const FUR = '#6E5A48';
 const HAIR = { fill: '#2B1D16', shade: '#1B110C' };
 const HAIR_LIGHT = '#5A3F2D';
 const GOLD = '#DDAE45';
@@ -44,29 +43,6 @@ const Torso: React.FC = () => (
     <Ink d="M 0,294 L 0,331" w={1.6} opacity={0.35} />
     <Ink d="M 0,350 L 0,398" w={1.6} opacity={0.3} />
     <Ink d="M -3,414 Q 1,420 4,413" w={2.2} opacity={0.65} />
-  </g>
-);
-
-/** Short fur strokes, listed as [x, y, dx, dy]. */
-const Fur: React.FC<{ strokes: number[][] }> = ({ strokes }) => (
-  <g>
-    {strokes.map(([x, y, dx, dy]) => <Ink key={`${x},${y}`} d={`M ${x},${y} l ${dx},${dy}`} w={2.4} color={FUR} />)}
-  </g>
-);
-
-/** Black deerskin from the left shoulder (screen right) to the waist, with a ragged edge. */
-const Deerskin: React.FC = () => (
-  <g>
-    <Cel {...HIDE} line={2.6} d="M 40,238 L 92,250 C 88,276 82,292 73,306 L 77,318 L 62,322 L 63,336 L 48,342 L 46,357 L 31,363 L 27,379 L 12,384 L 5,400 L -11,404 L -18,420 L -34,424 L -42,440 L -58,450 L -66,436 L -60,426 L -68,414 C -40,396 -12,362 4,330 C 20,300 32,270 40,238 Z" />
-    <Fur strokes={[[62, 262, -7, 15], [76, 268, -6, 13], [50, 296, -8, 14], [62, 296, -6, 11], [30, 332, -10, 13], [43, 322, -8, 11], [8, 366, -11, 12], [22, 356, -9, 10], [-20, 396, -12, 11], [-6, 386, -10, 10], [-48, 424, -10, 7]]} />
-  </g>
-);
-
-/** The part of the hide lying over the shoulder, drawn again above the arm. */
-const DeerskinShoulder: React.FC = () => (
-  <g>
-    <Cel {...HIDE} line={2.6} d="M 38,238 C 66,234 98,240 113,260 C 120,278 119,294 115,308 L 105,299 L 101,316 L 90,303 L 81,318 L 73,305 L 60,314 L 55,298 L 40,303 L 21,291 C 29,274 35,256 38,238 Z" />
-    <Fur strokes={[[56, 250, -5, 15], [75, 251, -2, 17], [92, 258, 2, 17], [104, 272, 3, 15], [42, 272, -6, 12], [72, 278, -3, 13], [90, 280, 0, 12]]} />
   </g>
 );
 
@@ -202,13 +178,14 @@ export const Rama: React.FC<RamaProps> = ({
           <>
             {armed && <g transform={`translate(-10 ${lift})`}><Quiver /></g>}
             <g transform={`translate(${-turn * 7} ${lift}) rotate(${pose.headTilt} 0 205)`}><BackHair /></g>
-            <g transform="scale(1.08 1)"><LowerCloth leftStep={pose.leftStep} rightStep={pose.rightStep} tones={BARK} /></g>
+            <g transform="scale(1.08 1)"><LowerCloth leftStep={pose.leftStep} rightStep={pose.rightStep} tones={SAFFRON} /></g>
             <g transform={`translate(0 ${lift}) ${swivel}`}>
               <Torso />
               {armed && <g transform="scale(1.08 1)"><QuiverStrap /></g>}
-              <Deerskin />
+              <Uttariya />
             </g>
-            <g transform="scale(1.08 1)"><Sash fill="#7E5A30" shade="#5C3F1F" /></g>
+            <g transform="scale(1.08 1)"><Belt tones={SAFFRON_BELT} /></g>
+            <g transform={`translate(0 ${lift}) ${swivel}`}><UttariyaTail sway={(pose.rightStep - pose.leftStep) * 5} /></g>
             {armed && <g transform="translate(-6 0)"><Sword /></g>}
             <g transform={`translate(0 ${lift})`}>
               {/* strong neck */}
@@ -233,7 +210,7 @@ export const Rama: React.FC<RamaProps> = ({
               <ArmShape side={1} arm={pose.right} skin={SKIN} rig={armJoints} girth={GIRTH} />
             </>
           )}
-          {body && <DeerskinShoulder />}
+          {body && <UttariyaShoulder />}
           {arms && ([-1, 1] as const).map((s) => {
             const a = s === 1 ? pose.right : pose.left;
             if (a.shape !== 'grip' && a.shape !== 'clasp') return null;

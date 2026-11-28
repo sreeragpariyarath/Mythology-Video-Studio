@@ -1,6 +1,6 @@
 # Character sheets
 
-Status: **approved by the owner on 2026-11-28.** Draw from these sheets. Approval does not verify any **Convention** row.
+Status: **approved by the owner on 2026-11-28**, except the lower garment and belt of Rama and Lakshmana and Rama's upper cloth, [changed and approved on 2026-11-29](#dress-change-2026-11-29). Draw from these sheets. Approval does not verify any **Convention** row.
 
 Sheets: [Rama](rama.md), [Sita](sita.md), [Lakshmana](lakshmana.md). Costume: exile (Panchavati).
 
@@ -26,6 +26,19 @@ All hex colours, shapes and sizes are **Choice**, including where the attribute 
 | Respect | Calm, dignified poses and expressions; no comic distortion |
 
 No height for Sita or Lakshmana was found on the pages checked. Rama is "four cubits" (S35); the ratios are ours.
+
+## Dress change, 2026-11-29
+
+The owner found the knee-length dress too short and supplied a reference image. It supersedes the 2026-11-28 approval for the lower garment and belt only. Sita is unchanged.
+
+| Item | Record |
+|---|---|
+| New design | Ankle-length dhoti with layered curved folds, hanging centre pleat, belt with a round clasp. Code: `renderer/src/mythology/lakshmana/Dhoti.tsx`, shared by both |
+| Reference | Image supplied by the owner and described by them as made with an AI image model. **Tool and licence unverified.** Used to draw from; not copied into the project or the video |
+| Source basis | The cited pages say bark cloth (AY37, AY52). The new yellow and olive cloth departs from this. Yellow dress for Rama is common in art (Convention, **not verified**) |
+| Check sheets | `output/art-test/rama/` (Sheet, Embrace, Walk), `output/art-test/lakshmana/` (Poses, Wide, CloseUp, FoldedHands-shot04) |
+| Approval | Dhoti and belt **approved by the owner on 2026-11-29**, from still frames. Walk not yet watched in motion |
+| Rama's upper cloth | Same day, the owner supplied a second image (also taken to be AI-made; **tool and licence unverified**) and asked for its sash in place of the deerskin. Code: `renderer/src/mythology/rama/Uttariya.tsx`. Departs from the black deerskin in AR34. **Approved by the owner on 2026-11-29**, from still frames. Lakshmana's upper cloth unchanged |
 
 ## Sources
 

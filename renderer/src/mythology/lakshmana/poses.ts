@@ -5,7 +5,7 @@ import { lerp } from '../shapes';
  * `upperLength` and `foreLength` below 1 foreshorten a segment that points towards the viewer.
  */
 /** `hidden` is for an arm that passes behind another figure. */
-export type HandShape = 'relaxed' | 'grip' | 'joined' | 'open' | 'point' | 'clasp' | 'hidden';
+export type HandShape = 'relaxed' | 'grip' | 'joined' | 'open' | 'point' | 'clasp' | 'support' | 'hidden';
 export type Arm = {
   upper: number; fore: number; hand: number;
   upperLength: number; foreLength: number; shape: HandShape;
@@ -29,7 +29,11 @@ const holdBow: Pose = { ...stand, right: arm(17, 43, { shape: 'grip' }) };
 const joined = arm(12.5, -110, { hand: -172, upperLength: 0.95, foreLength: 0.81, shape: 'joined' });
 const foldedHands: Pose = { ...stand, left: joined, right: joined, headTilt: 3.5 };
 
-export const POSES = { stand, holdBow, foldedHands };
+/** Both hands under a leaf plate held before the waist; the forearms point at the viewer. */
+const carried = arm(10, -75, { foreLength: 0.4, shape: 'support' });
+const offer: Pose = { ...stand, left: carried, right: carried, headTilt: 3 };
+
+export const POSES = { stand, holdBow, foldedHands, offer };
 export type PoseName = keyof typeof POSES;
 
 const mixArm = (a: Arm, b: Arm, t: number): Arm => ({
