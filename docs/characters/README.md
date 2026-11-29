@@ -1,5 +1,7 @@
 # Character sheets
 
+> **2026-11-29:** the code-drawn characters were removed. These notes remain as sources and descriptions for image prompts. Code paths, check sheets and approvals below refer to the old drawings (git commit `100cc59`). Painted reference sheets are not yet approved.
+
 Status: **approved by the owner on 2026-11-28**, except the lower garment and belt of Rama and Lakshmana and Rama's upper cloth, [changed and approved on 2026-11-29](#dress-change-2026-11-29). Draw from these sheets. Approval does not verify any **Convention** row.
 
 Sheets: [Rama](rama.md), [Sita](sita.md), [Lakshmana](lakshmana.md). Costume: exile (Panchavati).

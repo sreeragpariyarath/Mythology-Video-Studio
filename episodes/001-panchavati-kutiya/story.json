@@ -1,0 +1,123 @@
+{
+ "title": "पंचवटी की कुटिया",
+ "source": "वाल्मीकि रामायण, अरण्य काण्ड, सर्ग 15",
+ "music": {
+  "file": "audio/music.wav",
+  "from": 58.5,
+  "volume": 0.75
+ },
+ "shots": [
+  {
+   "id": "10",
+   "seconds": 6.7,
+   "narration": "उन्होंने लक्ष्मण को गले लगाया, और कहा, देने को मेरे पास बस यही है।",
+   "highlight": [
+    "बस",
+    "यही"
+   ],
+   "captionY": 1600,
+   "image": "images/shot10.png",
+   "closedImage": "images/shot10-closed.png",
+   "eyes": [
+    {
+     "x": 562,
+     "y": 321,
+     "rx": 70,
+     "ry": 44
+    },
+    {
+     "x": 683,
+     "y": 347,
+     "rx": 48,
+     "ry": 42
+    }
+   ],
+   "focus": [
+    54,
+    24
+   ],
+   "camera": "zoom-in",
+   "effects": [
+    "glow",
+    "fireflies",
+    "petals"
+   ],
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 58.5
+   },
+   "words": [
+    {
+     "text": "उन्होंने",
+     "startMs": 239,
+     "endMs": 751
+    },
+    {
+     "text": "लक्ष्मण",
+     "startMs": 751,
+     "endMs": 1185
+    },
+    {
+     "text": "को",
+     "startMs": 1185,
+     "endMs": 1395
+    },
+    {
+     "text": "गले",
+     "startMs": 1395,
+     "endMs": 1736
+    },
+    {
+     "text": "लगाया,",
+     "startMs": 1736,
+     "endMs": 2249
+    },
+    {
+     "text": "और",
+     "startMs": 2943,
+     "endMs": 3136
+    },
+    {
+     "text": "कहा,",
+     "startMs": 3136,
+     "endMs": 3354
+    },
+    {
+     "text": "देने",
+     "startMs": 4305,
+     "endMs": 4636
+    },
+    {
+     "text": "को",
+     "startMs": 4636,
+     "endMs": 4819
+    },
+    {
+     "text": "मेरे",
+     "startMs": 4819,
+     "endMs": 5151
+    },
+    {
+     "text": "पास",
+     "startMs": 5151,
+     "endMs": 5448
+    },
+    {
+     "text": "बस",
+     "startMs": 5448,
+     "endMs": 5711
+    },
+    {
+     "text": "यही",
+     "startMs": 5711,
+     "endMs": 6008
+    },
+    {
+     "text": "है।",
+     "startMs": 6008,
+     "endMs": 6191
+    }
+   ]
+  }
+ ]
+}
