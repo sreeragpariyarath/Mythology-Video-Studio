@@ -1,10 +1,14 @@
 # Character sheets
 
-> **2026-11-29:** the code-drawn characters were removed. These notes remain as sources and descriptions for image prompts. Code paths, check sheets and approvals below refer to the old drawings (git commit `100cc59`). Painted reference sheets are not yet approved.
+Updated 2026-11-29, when the owner approved the painted look. Approval does not verify any **Convention** row.
 
-Status: **approved by the owner on 2026-11-28**, except the lower garment and belt of Rama and Lakshmana and Rama's upper cloth, [changed and approved on 2026-11-29](#dress-change-2026-11-29). Draw from these sheets. Approval does not verify any **Convention** row.
+| Character | Master sheet | State |
+|---|---|---|
+| [Rama](rama.md) | [rama-v1.jpg](sheets/rama-v1.jpg) | Look approved; sash colour, sword and costume open |
+| [Sita](sita.md) | [sita-v1.jpg](sheets/sita-v1.jpg) | Look approved; costume open |
+| [Lakshmana](lakshmana.md) | None | Needs a painted sheet ([prompt](phase1-prompts.md)) |
 
-Sheets: [Rama](rama.md), [Sita](sita.md), [Lakshmana](lakshmana.md). Costume: exile (Panchavati).
+All supplied images and their records: [sheets](sheets/README.md). The designs for the code drawings are in git at commit `79ec7a3`.
 
 ## Basis labels
 
@@ -14,33 +18,23 @@ Sheets: [Rama](rama.md), [Sita](sita.md), [Lakshmana](lakshmana.md). Costume: ex
 | **Convention** | Common in art, **not verified** |
 | **Choice** | Ours; not from any source |
 
-All hex colours, shapes and sizes are **Choice**, including where the attribute itself is **Text**.
+All colours, shapes and sizes are **Choice**, including where the attribute itself is **Text**.
 
 ## Shared style
 
-| Item | Proposal |
+Use these words in prompts:
+
+> Semi-realistic painted 2D illustration, visible brush texture, crisp planes of light and shadow, warm orange rim light, deep charcoal-violet background, minimal outlines.
+
+| Item | Rule |
 |---|---|
-| Heights (Rama = 100) | Rama 100, Lakshmana 97, Sita 91 |
-| Proportions | About 6.5 heads tall; slightly large head and eyes so faces read on a phone |
-| Line | One warm dark outline, `#3A2418`; flat colour with one shadow tone |
-| Eyes | Large lotus-petal shape, dark iris; same construction for all three, different brows |
-| Feet | Bare |
+| Naming | Describe the style in these words. Never name a studio, series or artist |
+| Backgrounds | Charcoal-violet for sheets; story scenes use their own setting with the same rim light |
+| Proportions | Tall, near-adult, as on the master sheets |
+| Heights (Rama = 100) | Rama 100, Lakshmana 97, Sita 91. Not measured against the images |
 | Respect | Calm, dignified poses and expressions; no comic distortion |
 
 No height for Sita or Lakshmana was found on the pages checked. Rama is "four cubits" (S35); the ratios are ours.
-
-## Dress change, 2026-11-29
-
-The owner found the knee-length dress too short and supplied a reference image. It supersedes the 2026-11-28 approval for the lower garment and belt only. Sita is unchanged.
-
-| Item | Record |
-|---|---|
-| New design | Ankle-length dhoti with layered curved folds, hanging centre pleat, belt with a round clasp. Code: `renderer/src/mythology/lakshmana/Dhoti.tsx`, shared by both |
-| Reference | Image supplied by the owner and described by them as made with an AI image model. **Tool and licence unverified.** Used to draw from; not copied into the project or the video |
-| Source basis | The cited pages say bark cloth (AY37, AY52). The new yellow and olive cloth departs from this. Yellow dress for Rama is common in art (Convention, **not verified**) |
-| Check sheets | `output/art-test/rama/` (Sheet, Embrace, Walk), `output/art-test/lakshmana/` (Poses, Wide, CloseUp, FoldedHands-shot04) |
-| Approval | Dhoti and belt **approved by the owner on 2026-11-29**, from still frames. Walk not yet watched in motion |
-| Rama's upper cloth | Same day, the owner supplied a second image (also taken to be AI-made; **tool and licence unverified**) and asked for its sash in place of the deerskin. Code: `renderer/src/mythology/rama/Uttariya.tsx`. Departs from the black deerskin in AR34. **Approved by the owner on 2026-11-29**, from still frames. Lakshmana's upper cloth unchanged |
 
 ## Sources
 
@@ -57,9 +51,8 @@ Read on 2026-11-28 by an automated page reader. The readramayana pages mix summa
 | AR34 | [Aranya Kanda 34](https://www.readramayana.com/kanda/aranya/34); Shurpanakha speaks | Dress, bow, Sita |
 | AR46 | [Aranya Kanda 46](https://www.readramayana.com/kanda/aranya/46); Ravana sees Sita | Sita's silk and jewellery |
 
-S35, AR34 and AR46 describe moments after this episode. We apply them to the whole exile look.
+S35, AR34 and AR46 describe moments after the Panchavati arrival of episode 001.
 
 ## Still open
 
-- No visual reference has been chosen (public-domain art or approved sketches).
 - Every **Convention** row needs a source before it can be called more than convention.
