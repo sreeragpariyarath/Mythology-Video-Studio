@@ -1,6 +1,6 @@
 # Lakshmana (लक्ष्मण), exile
 
-Status: approved 2026-11-28, except the lower garment and belt: **changed and approved by the owner on 2026-11-29** ([dress change](README.md#dress-change-2026-11-29)). Labels and source codes: [README](README.md).
+Status: **no approved painted sheet.** The table below was approved for the code drawings (git commit `79ec7a3` and earlier) and guides the first sheet; the painted look may change ornaments and cloth. Labels and source codes: [README](README.md).
 
 | Attribute | Design | Basis |
 |---|---|---|

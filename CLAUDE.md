@@ -2,7 +2,7 @@
 
 Hindi 9:16 story videos (60–90 s) from the traditions of India: painted images from an image tool, moved by code, with Devanagari word-by-word captions, narration and music. Rendered with Remotion.
 
-**Read `docs/MYTHOLOGY_PLAN.md` before planning or building.** The plan awaits owner approval.
+**Read `docs/MYTHOLOGY_PLAN.md` before planning or building.** The owner approved the plan on 2026-11-29 and chose ChatGPT Plus for images; other decisions are still open.
 
 ## Current state
 

@@ -1,6 +1,6 @@
 # Mythology Video Studio: plan
 
-Restarted on 2026-11-29. Status: **the owner decided the direction; this plan awaits approval.**
+Restarted on 2026-11-29. Status: **approved by the owner on 2026-11-29.** The open decisions below are still open.
 
 The owner replaced the code-drawn characters with painted images from an image tool, moved by code. The old system is in git at commit `100cc59`.
 
@@ -9,7 +9,7 @@ The owner replaced the code-drawn characters with painted images from an image t
 - Hindi vertical videos (60-90 s): one story each, from the regions and traditions of India. 100 stories.
 - **30 finished videos in stock before the first upload.** After that, one a day or fewer, decided from measured effort.
 - Story quality comes first. Action is used only where a story needs it.
-- Style: painted, cel-shaded. Do not copy a studio's distinctive style, characters or branding.
+- Style, approved 2026-11-29: semi-realistic painted 2D, visible brush texture, crisp light and shadow, warm rim light, minimal outlines ([shared style](characters/README.md#shared-style), [images](characters/sheets/README.md)). Do not copy a studio's distinctive style, characters or branding.
 
 ## Pipeline
 
@@ -49,7 +49,7 @@ Fields and allowed values: `renderer/src/mythology/story.ts`. Example: `episodes
 - One fixed description and one approved reference sheet per character and costume.
 - Attach the sheets to every image request; for groups, attach all of them.
 - Remake any image whose face, mark, dress, ornaments or hands differ.
-- [Character notes](characters/README.md) hold the sources. They describe exile dress.
+- [Character notes](characters/README.md) hold the sources and master sheets. Rama and Sita have approved sheets; their costume (court or exile) is not yet named.
 
 ## Action
 
@@ -83,9 +83,17 @@ Estimate, not measured: 15-30 images per episode, so 450-900 images for the firs
 - Record the tool, date and terms for every image, voice, sound and font. Other users may get similar images.
 - YouTube can withhold monetization from mass-produced or repetitive channels: vary stories and treatment. Read each platform's AI disclosure rules.
 
+## Image tool
+
+Decided by the owner on 2026-11-29: **ChatGPT Plus** (existing plan; no new spending for Phase 1).
+
+- ChatGPT Go, also held, is extra volume only if its results match Plus on the same request. Gemini is the fallback if consistency fails; not tested.
+- [Terms of Use](https://openai.com/policies/row-terms-of-use/), effective 2026-01-01, read on 2026-11-29 by an automated page reader: OpenAI assigns its rights in the output to the user, others may get similar output, and output must not be presented as human-made. No ban on commercial use was found. Not legal advice.
+- Not stated on the OpenAI pages checked: daily image limits, images per message, 9:16 by name, watermarks. Phase 1 tests them.
+
 ## Open decisions
 
-1. Image tool and plan; monthly budget.
+1. Monthly budget beyond the existing ChatGPT plans.
 2. Voice: Google AI Studio (terms question in `episodes/001-panchavati-kutiya/FINAL_CHECK.md`), paid API, local model or a narrator.
 3. Graphics card of the second PC.
 4. Series name.

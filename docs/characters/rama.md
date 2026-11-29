@@ -1,33 +1,28 @@
-# Rama (राम), exile
+# Rama (राम)
 
-Status: approved 2026-11-28, except the dress (upper cloth, lower garment, belt): **changed and approved by the owner on 2026-11-29** ([dress change](README.md#dress-change-2026-11-29)). Labels and source codes: [README](README.md).
+Status: look **approved by the owner on 2026-11-29**. Master sheet: [rama-v1.jpg](sheets/rama-v1.jpg). Labels and source codes: [README](README.md). The design for the code drawings is in git at commit `79ec7a3`.
 
-| Attribute | Design | Basis |
+Costume: not yet named. The gold jewellery may suit a court costume; whether exile scenes get a separate one is open.
+
+| Attribute | On the master sheet | Basis |
 |---|---|---|
-| Complexion | Dark. Muted slate blue, `#5F7F99` | Text: dark (S35); blue like a blue lotus (AR17, may be commentary). Blue skin in painting: Convention. Shade: Choice |
-| Eyes | Large lotus-petal shape | Text: S35, AR17. S35 also gives red rims; we leave them out (Choice) |
-| Face | Soft oval, long straight nose, full lips, calm half-smile; no beard or moustache | Text: moon-like face, long nose, full lips (S35). No beard: Convention. Smile: Choice |
-| Hair | Black-brown matted locks (`#2B1D16`), topknot of three coils, a few locks to the shoulders | Text: matted locks (AY52), coiled in three circles (S35). Shape: Choice |
-| Build | Broad shoulders, long arms, strong neck; the tallest of the three | Text: S35, AR17, AR34. "Tallest": Choice |
-| Lower garment | Ankle-length saffron-yellow dhoti (`#F6A91B`) with layered curved folds and a hanging centre pleat | Choice (owner). **Departs from Text:** bark cloth (AY37, AY52) |
-| Belt | Brown, with a round gold clasp and one smaller stud | Choice (owner) |
-| Upper garment | Gold-bordered saffron sash (`#F7B224`, orange middle `#C8660F`) from the left shoulder to the waist, with a loose end hanging behind that side. Replaced the deerskin; **approved by the owner on 2026-11-29**, with both forms | Choice (owner). **Departs from Text:** black deerskin (AR34) |
-| Ornaments | One string of brown beads at the neck; no crown or gold jewellery | Choice. The belt clasp is the one gold item of dress. No ornaments described for the exile dress on the pages checked |
-| Forehead | Slim vertical tilak, sandal with a red centre | Convention. S35 mentions natural forehead lines, not a tilak |
-| Weapons | Long bow with gold bands, quiver on the back, sword at the waist | Text: bow, quiver, sword (AY52, AR8); gold bands (AR34) |
+| Complexion | Muted slate blue | Text: dark (S35); blue like a blue lotus (AR17, may be commentary). Blue in painting: Convention |
+| Eyes | Amber-brown, with thick straight brows | Choice (owner). Text calls the eyes lotus-like (S35, AR17) |
+| Face | Young, defined jaw, long straight nose, calm half-smile; no beard or moustache | Text: long nose, full lips (S35). No beard: Convention |
+| Hair | Long loose wavy black-brown hair, topknot with a gold bead band | Choice (owner). **Departs from Text:** matted locks (AY52, S35) |
+| Forehead | White U-shaped mark with an orange-red centre line | Convention |
+| Lower garment | Ankle-length yellow dhoti, red patterned borders, dark red waist cloth | Choice (owner). **Departs from Text:** bark cloth (AY37, AY52) |
+| Belt | Ornate gold with a red stone | Choice (owner) |
+| Upper garment | Gold-bordered sash from the left shoulder to the waist; colour **undecided** | Choice (owner). **Departs from Text:** black deerskin (AR34) |
+| Ornaments | Gold hoop earrings, amber bead strings, red-stone pendant, armlets, wristbands, anklets | Choice (owner). No ornaments described for exile on the pages checked |
+| Feet | Bare | Choice |
+| Weapons | Golden bow with curled tips, quiver over the right shoulder | Text: bow, quiver (AY52, AR8); gold on the bow (AR34) |
 
-## Two forms
+## Open
 
-| Form | Use | What shows |
-|---|---|---|
-| With bow | `<Rama armed pose={RAMA_POSES.holdBow} />`, or `walkPose(cycle, RAMA_POSES.holdBow)` with `armed` | Bow in hand, quiver of arrows on the back, sword at the waist |
-| Without | `<Rama />` | None of the weapons |
-
-## For episode 001
-
-| Poses | Expressions | Shots |
-|---|---|---|
-| stand, walk, turn, point, open hands, hold Lakshmana's hand, embrace | calm, warm smile, deeply moved; blink | 1–3, 5, 9–11 |
-
-- Walk and holding a hand are needed by shots 2 and 5; the episode plan's artwork table does not list them.
-- Bow: carried in shot 2; set aside for open hands and the embrace (Choice).
+| Item | Detail |
+|---|---|
+| Sash colour | Mostly dark red on the master sheet; orange-yellow on the [combined sheet](sheets/rama-sita-combined-v1.jpg) |
+| Waist cloth | Dark red on the master sheet; check it against the sash once chosen |
+| Sword | Not on any image. Text mentions swords (AY52, AR8) |
+| Costume | Court, exile or both |
