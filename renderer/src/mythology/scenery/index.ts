@@ -3,6 +3,7 @@ export * from './Air';
 export * from './Bank';
 export * from './core';
 export * from './Deer';
+export * from './Forest';
 export * from './Ground';
 export * from './Hut';
 export * from './Lotus';

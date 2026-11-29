@@ -57,7 +57,7 @@ Hut and both settings approved by the owner on 2026-11-29 (check sheet stills).
 | Detail | Status |
 |---|---|
 | Mud walls, long bamboo posts, thatch of grass and leaves, near the Godavari | Taken from the episode plan (Aranya Kanda, sarga 15); the translation was not re-read for this artwork |
-| Levelled mud platform, creeper ties | Unverified: recalled as part of the same sarga, not checked against a source |
+| Levelled mud platform, creeper ties | On the translation pages read on 2026-11-29 (see the episode's FINAL_CHECK.md): levelled floor on both, creepers on one, jute twine on the other |
 | Hut shape, door, windows, painted band, rolled mat, building order, materials on the ground, flower yard and path | Unverified: our design |
 | Lamps and light at the door | Unverified: the plan's shot 8 asks for a lamp; we found no source for it |
 | Lotuses and fruit brought for the rites | Taken from the episode plan (Aranya Kanda, sarga 15); the translation was not re-read for this artwork |
@@ -74,6 +74,23 @@ Shot 8 check sheet:
 
 ```
 npx remotion still src/mythology/index.tsx Shot08Sheet ../output/art-test/shot08/Sheet.png --scale=0.5
+```
+
+## Forest, river and title card
+
+Approved by the owner on 2026-11-29, from still frames.
+
+| Part | File | Settings (default) |
+|---|---|---|
+| `Forest` | Forest | whole screen: `mood`, `push` 0-1 (0), `leaves` (on), children. Shot 2 and the backdrop of shot 4 |
+| `ArrivalShot` | `episode001/Shot02` | `walk` 0-1 |
+| `RiverShot` | `episode001/Shot06` | `pan` 0-1, `drink` 0-1 (0); uses `Riverbank` from `AnimalsSheet` |
+| `TitleCard` | `episode001/TitleCard` | `show` 0-1 (1) |
+
+The forest layout is our design (unverified; not from the source).
+
+```
+npx remotion still src/mythology/index.tsx SettingsSheet ../output/art-test/settings/Sheet.png --scale=0.5
 ```
 
 ## Animals
@@ -112,4 +129,4 @@ npx remotion render src/mythology/index.tsx SceneryPreview ../output/art-test/sc
 
 Check sheet (day and evening side by side): add `--props` with a JSON file holding `{"sheet":true}`, use `still` with `--frame=45 --scale=0.5`.
 
-`episode001/Shot04.tsx` still has its own placeholder backdrop; step 7 or 8 can switch it to these parts.
+`episode001/Shot04.tsx` uses `Forest`, blurred, as its backdrop.

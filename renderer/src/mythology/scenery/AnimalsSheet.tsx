@@ -15,7 +15,8 @@ import { River } from './Water';
 /** Check scene for the animals: the Godavari with lotuses, swans and deer (shot 6). */
 export const ANIMALS_FRAMES = 180;
 
-const Riverbank: React.FC<{ mood: Mood }> = ({ mood }) => {
+/** `drink` 0..1 overrides the check clip's own timing of the nearer deer. */
+export const Riverbank: React.FC<{ mood: Mood; drink?: number }> = ({ mood, drink }) => {
   const frame = useCurrentFrame();
   /** The second deer lowers its head to the water during the clip. */
   const lower = interpolate(frame, [40, 100], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -41,7 +42,7 @@ const Riverbank: React.FC<{ mood: Mood }> = ({ mood }) => {
         <Tree x={15} y={1285} size={1.1} mood={mood} seed={6} deep />
         <Grass y={1260} spread={30} count={5} size={0.8} mood={mood} seed={41} from={40} to={400} />
         <Deer x={255} y={1312} size={0.8} mood={mood} antlers drink={0.04} seed={3} />
-        <Deer x={225} y={1470} size={1.08} mood={mood} drink={frame === 0 ? 1 : lower} seed={8} />
+        <Deer x={225} y={1470} size={1.08} mood={mood} drink={drink ?? (frame === 0 ? 1 : lower)} seed={8} />
         <Flowers y={1530} spread={25} count={4} mood={mood} seed={47} from={10} to={150} />
         <LotusPatch x={170} y={1610} width={520} height={110} count={6} size={1.25} mood={mood} seed={12} />
         <Ground y={1765} mood={mood} curve={-22} tilt={26} deep />

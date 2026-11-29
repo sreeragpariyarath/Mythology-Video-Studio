@@ -18,7 +18,7 @@ On a new Windows PC: install Node.js, run `npm ci` once in `renderer/`, then the
 
 | File (in `renderer/src/mythology/`) | Content |
 |---|---|
-| `episode001/Shot04.tsx` | Scene timing, placeholder evening forest, drifting lights and leaves |
+| `episode001/Shot04.tsx` | Scene timing, blurred forest backdrop, falling leaves |
 | `captions.tsx` | Word-by-word captions with gold highlight; reusable |
 | `assets.d.ts` | Lets scenes import `.wav` files |
 
@@ -41,5 +41,5 @@ Read on 2026-11-29 through a fetch tool. Recheck before publishing. On a PC with
 
 ## Not final
 
-- Setting is a placeholder (settings are step 7).
+- The approved clip shows the old placeholder setting. The code now uses the day forest (approved on 2026-11-29); the clip is not re-rendered.
 - Narration loudness is unchanged; raise it at assembly ([VOICE.md](VOICE.md)).
