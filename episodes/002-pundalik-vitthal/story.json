@@ -1,0 +1,1226 @@
+{
+ "title": "पुंडलिक और विठ्ठल",
+ "source": "श्रीधर का पांडुरंग माहात्म्य (एक परंपरा)",
+ "shots": [
+  {
+   "id": "1",
+   "seconds": 4.6667,
+   "narration": "पंढरपुर में विठ्ठल एक ईंट पर क्यों खड़े हैं?",
+   "highlight": [
+    "ईंट"
+   ],
+   "captionY": 1610,
+   "image": "shots/shot-01-v1.png",
+   "focus": [
+    50,
+    50
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 0.0
+   },
+   "words": [
+    {
+     "text": "पंढरपुर",
+     "startMs": 0,
+     "endMs": 860
+    },
+    {
+     "text": "में",
+     "startMs": 860,
+     "endMs": 1120
+    },
+    {
+     "text": "विठ्ठल",
+     "startMs": 1120,
+     "endMs": 1656
+    },
+    {
+     "text": "एक",
+     "startMs": 1656,
+     "endMs": 1729
+    },
+    {
+     "text": "ईंट",
+     "startMs": 2029,
+     "endMs": 2451
+    },
+    {
+     "text": "पर",
+     "startMs": 2451,
+     "endMs": 2824
+    },
+    {
+     "text": "क्यों",
+     "startMs": 2824,
+     "endMs": 3084
+    },
+    {
+     "text": "खड़े",
+     "startMs": 3084,
+     "endMs": 3506
+    },
+    {
+     "text": "हैं?",
+     "startMs": 3506,
+     "endMs": 3766
+    }
+   ],
+   "effects": [
+    "glow"
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/bell.wav",
+     "volume": 1.0
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "seconds": 5.0667,
+   "narration": "महाराष्ट्र की एक कथा के अनुसार, पुंडलिक नाम का एक युवक था।",
+   "highlight": [
+    "पुंडलिक"
+   ],
+   "captionY": 1640,
+   "image": "shots/shot-02-v1.webp",
+   "focus": [
+    45,
+    70
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 4.6667
+   },
+   "words": [
+    {
+     "text": "महाराष्ट्र",
+     "startMs": 876,
+     "endMs": 1413
+    },
+    {
+     "text": "की",
+     "startMs": 1413,
+     "endMs": 1588
+    },
+    {
+     "text": "एक",
+     "startMs": 1588,
+     "endMs": 1841
+    },
+    {
+     "text": "कथा",
+     "startMs": 1841,
+     "endMs": 2126
+    },
+    {
+     "text": "के",
+     "startMs": 2126,
+     "endMs": 2301
+    },
+    {
+     "text": "अनुसार,",
+     "startMs": 2301,
+     "endMs": 2505
+    },
+    {
+     "text": "पुंडलिक",
+     "startMs": 2805,
+     "endMs": 3277
+    },
+    {
+     "text": "नाम",
+     "startMs": 3277,
+     "endMs": 3562
+    },
+    {
+     "text": "का",
+     "startMs": 3562,
+     "endMs": 3737
+    },
+    {
+     "text": "एक",
+     "startMs": 3737,
+     "endMs": 3990
+    },
+    {
+     "text": "युवक",
+     "startMs": 3990,
+     "endMs": 4352
+    },
+    {
+     "text": "था।",
+     "startMs": 4352,
+     "endMs": 4527
+    }
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/birds-day.wav",
+     "volume": 0.6
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "seconds": 5.8,
+   "narration": "वह अपनी पत्नी में इतना मगन था कि बूढ़े माता-पिता को भूल गया।",
+   "highlight": [
+    "भूल",
+    "गया"
+   ],
+   "captionY": 1650,
+   "image": "shots/shot-03-v1.webp",
+   "focus": [
+    85,
+    68
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 9.7333
+   },
+   "words": [
+    {
+     "text": "वह",
+     "startMs": 505,
+     "endMs": 811
+    },
+    {
+     "text": "अपनी",
+     "startMs": 811,
+     "endMs": 1290
+    },
+    {
+     "text": "पत्नी",
+     "startMs": 1290,
+     "endMs": 1636
+    },
+    {
+     "text": "में",
+     "startMs": 1636,
+     "endMs": 1549
+    },
+    {
+     "text": "इतना",
+     "startMs": 1849,
+     "endMs": 2327
+    },
+    {
+     "text": "मगन",
+     "startMs": 2327,
+     "endMs": 2766
+    },
+    {
+     "text": "था",
+     "startMs": 2766,
+     "endMs": 2679
+    },
+    {
+     "text": "कि",
+     "startMs": 2979,
+     "endMs": 3152
+    },
+    {
+     "text": "बूढ़े",
+     "startMs": 3152,
+     "endMs": 3538
+    },
+    {
+     "text": "माता-पिता",
+     "startMs": 3538,
+     "endMs": 3930
+    },
+    {
+     "text": "को",
+     "startMs": 4230,
+     "endMs": 4442
+    },
+    {
+     "text": "भूल",
+     "startMs": 4442,
+     "endMs": 4788
+    },
+    {
+     "text": "गया।",
+     "startMs": 4788,
+     "endMs": 5134
+    }
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/birds-day.wav",
+     "volume": 0.6,
+     "from": 5.0667
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "seconds": 4.9,
+   "narration": "फिर उसकी भेंट ऋषि कुक्कुट से हुई, और उसका मन बदल गया।",
+   "highlight": [
+    "बदल",
+    "गया"
+   ],
+   "captionY": 1670,
+   "image": "shots/shot-04-v1.webp",
+   "focus": [
+    50,
+    47
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 15.5333
+   },
+   "words": [
+    {
+     "text": "फिर",
+     "startMs": 653,
+     "endMs": 916
+    },
+    {
+     "text": "उसकी",
+     "startMs": 916,
+     "endMs": 1327
+    },
+    {
+     "text": "भेंट",
+     "startMs": 1327,
+     "endMs": 1625
+    },
+    {
+     "text": "ऋषि",
+     "startMs": 1625,
+     "endMs": 1588
+    },
+    {
+     "text": "कुक्कुट",
+     "startMs": 1888,
+     "endMs": 2265
+    },
+    {
+     "text": "से",
+     "startMs": 2265,
+     "endMs": 2448
+    },
+    {
+     "text": "हुई,",
+     "startMs": 2448,
+     "endMs": 2445
+    },
+    {
+     "text": "और",
+     "startMs": 2745,
+     "endMs": 3008
+    },
+    {
+     "text": "उसका",
+     "startMs": 3008,
+     "endMs": 3420
+    },
+    {
+     "text": "मन",
+     "startMs": 3420,
+     "endMs": 3683
+    },
+    {
+     "text": "बदल",
+     "startMs": 3683,
+     "endMs": 4060
+    },
+    {
+     "text": "गया।",
+     "startMs": 4060,
+     "endMs": 4357
+    }
+   ],
+   "effects": [
+    "leaves"
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/birds-day.wav",
+     "volume": 0.6,
+     "from": 10.8667
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "seconds": 4.2,
+   "narration": "अब पुंडलिक दिन-रात माता-पिता की सेवा करने लगा।",
+   "highlight": [
+    "सेवा"
+   ],
+   "captionY": 1650,
+   "image": "shots/shot-05-v1.webp",
+   "focus": [
+    50,
+    55
+   ],
+   "camera": "still",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 20.4333
+   },
+   "words": [
+    {
+     "text": "अब",
+     "startMs": 553,
+     "endMs": 806
+    },
+    {
+     "text": "पुंडलिक",
+     "startMs": 806,
+     "endMs": 1279
+    },
+    {
+     "text": "दिन-रात",
+     "startMs": 1279,
+     "endMs": 1486
+    },
+    {
+     "text": "माता-पिता",
+     "startMs": 1786,
+     "endMs": 2358
+    },
+    {
+     "text": "की",
+     "startMs": 2358,
+     "endMs": 2535
+    },
+    {
+     "text": "सेवा",
+     "startMs": 2535,
+     "endMs": 2554
+    },
+    {
+     "text": "करने",
+     "startMs": 2854,
+     "endMs": 3250
+    },
+    {
+     "text": "लगा।",
+     "startMs": 3250,
+     "endMs": 3537
+    }
+   ],
+   "effects": [
+    "glow"
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/crickets-room.wav",
+     "volume": 0.9
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "seconds": 3.8,
+   "narration": "उधर रुक्मिणी रूठकर दंडीवन चली आई थीं।",
+   "highlight": [
+    "रुक्मिणी"
+   ],
+   "captionY": 1600,
+   "image": "shots/shot-06-v1.png",
+   "focus": [
+    38,
+    60
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 24.6333
+   },
+   "words": [
+    {
+     "text": "उधर",
+     "startMs": 675,
+     "endMs": 1054
+    },
+    {
+     "text": "रुक्मिणी",
+     "startMs": 1054,
+     "endMs": 1468
+    },
+    {
+     "text": "रूठकर",
+     "startMs": 1468,
+     "endMs": 1697
+    },
+    {
+     "text": "दंडीवन",
+     "startMs": 1997,
+     "endMs": 2526
+    },
+    {
+     "text": "चली",
+     "startMs": 2526,
+     "endMs": 2825
+    },
+    {
+     "text": "आई",
+     "startMs": 2825,
+     "endMs": 3159
+    },
+    {
+     "text": "थीं।",
+     "startMs": 3159,
+     "endMs": 3343
+    }
+   ],
+   "effects": [
+    "leaves"
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/birds-forest.wav",
+     "volume": 0.45
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "seconds": 3.7333,
+   "narration": "कृष्ण उन्हें खोजते हुए आए, और उन्हें मना लिया।",
+   "highlight": [
+    "मना",
+    "लिया"
+   ],
+   "captionY": 1630,
+   "image": "shots/shot-07-v1.png",
+   "focus": [
+    50,
+    25
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 28.4333
+   },
+   "words": [
+    {
+     "text": "कृष्ण",
+     "startMs": 464,
+     "endMs": 728
+    },
+    {
+     "text": "उन्हें",
+     "startMs": 728,
+     "endMs": 1026
+    },
+    {
+     "text": "खोजते",
+     "startMs": 1026,
+     "endMs": 1474
+    },
+    {
+     "text": "हुए",
+     "startMs": 1474,
+     "endMs": 1737
+    },
+    {
+     "text": "आए,",
+     "startMs": 1737,
+     "endMs": 1736
+    },
+    {
+     "text": "और",
+     "startMs": 2036,
+     "endMs": 2300
+    },
+    {
+     "text": "उन्हें",
+     "startMs": 2300,
+     "endMs": 2598
+    },
+    {
+     "text": "मना",
+     "startMs": 2598,
+     "endMs": 2896
+    },
+    {
+     "text": "लिया।",
+     "startMs": 2896,
+     "endMs": 3195
+    }
+   ],
+   "effects": [
+    "leaves"
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/birds-forest.wav",
+     "volume": 0.45,
+     "from": 3.8
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "seconds": 2.8333,
+   "narration": "फिर वे पुंडलिक के घर पहुँचे।",
+   "highlight": [
+    "पुंडलिक",
+    "के",
+    "घर"
+   ],
+   "captionY": 1610,
+   "image": "shots/shot-08-v1.webp",
+   "focus": [
+    45,
+    70
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 32.1667
+   },
+   "words": [
+    {
+     "text": "फिर",
+     "startMs": 520,
+     "endMs": 785
+    },
+    {
+     "text": "वे",
+     "startMs": 785,
+     "endMs": 669
+    },
+    {
+     "text": "पुंडलिक",
+     "startMs": 969,
+     "endMs": 1463
+    },
+    {
+     "text": "के",
+     "startMs": 1463,
+     "endMs": 1647
+    },
+    {
+     "text": "घर",
+     "startMs": 1647,
+     "endMs": 1911
+    },
+    {
+     "text": "पहुँचे।",
+     "startMs": 1911,
+     "endMs": 2325
+    }
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/crickets-evening.wav",
+     "volume": 1.0
+    },
+    {
+     "file": "audio/sfx/anklets.wav",
+     "volume": 1.0,
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "seconds": 6.2,
+   "narration": "पर पुंडलिक सेवा में लगा था। उसने एक ईंट बाहर फेंकी, कि प्रभु, इस पर रुकिए।",
+   "highlight": [
+    "ईंट"
+   ],
+   "captionY": 1600,
+   "image": "shots/shot-09-v1.png",
+   "focus": [
+    60,
+    60
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 35.0
+   },
+   "words": [
+    {
+     "text": "पर",
+     "startMs": 492,
+     "endMs": 699
+    },
+    {
+     "text": "पुंडलिक",
+     "startMs": 699,
+     "endMs": 1086
+    },
+    {
+     "text": "सेवा",
+     "startMs": 1086,
+     "endMs": 1047
+    },
+    {
+     "text": "में",
+     "startMs": 1347,
+     "endMs": 1491
+    },
+    {
+     "text": "लगा",
+     "startMs": 1491,
+     "endMs": 1725
+    },
+    {
+     "text": "था।",
+     "startMs": 1725,
+     "endMs": 1869
+    },
+    {
+     "text": "उसने",
+     "startMs": 2655,
+     "endMs": 3070
+    },
+    {
+     "text": "एक",
+     "startMs": 3070,
+     "endMs": 3336
+    },
+    {
+     "text": "ईंट",
+     "startMs": 3336,
+     "endMs": 3636
+    },
+    {
+     "text": "बाहर",
+     "startMs": 3636,
+     "endMs": 4052
+    },
+    {
+     "text": "फेंकी,",
+     "startMs": 4052,
+     "endMs": 4087
+    },
+    {
+     "text": "कि",
+     "startMs": 4387,
+     "endMs": 4537
+    },
+    {
+     "text": "प्रभु,",
+     "startMs": 4537,
+     "endMs": 4503
+    },
+    {
+     "text": "इस",
+     "startMs": 4803,
+     "endMs": 5068
+    },
+    {
+     "text": "पर",
+     "startMs": 5068,
+     "endMs": 5334
+    },
+    {
+     "text": "रुकिए।",
+     "startMs": 5334,
+     "endMs": 5715
+    }
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/crickets-evening.wav",
+     "volume": 1.0,
+     "from": 2.8333
+    },
+    {
+     "file": "audio/sfx/whoosh.wav",
+     "volume": 1.0,
+     "at": 4.052
+    },
+    {
+     "file": "audio/sfx/thud.wav",
+     "volume": 1.0,
+     "at": 4.602
+    }
+   ]
+  },
+  {
+   "id": "10a",
+   "seconds": 2.6,
+   "narration": "और भगवान ईंट पर खड़े होकर,",
+   "highlight": [
+    "ईंट"
+   ],
+   "captionY": 1650,
+   "image": "shots/shot-10a-v1.png",
+   "focus": [
+    50,
+    60
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 41.2
+   },
+   "words": [
+    {
+     "text": "और",
+     "startMs": 497,
+     "endMs": 742
+    },
+    {
+     "text": "भगवान",
+     "startMs": 742,
+     "endMs": 1233
+    },
+    {
+     "text": "ईंट",
+     "startMs": 1233,
+     "endMs": 1210
+    },
+    {
+     "text": "पर",
+     "startMs": 1510,
+     "endMs": 1755
+    },
+    {
+     "text": "खड़े",
+     "startMs": 1755,
+     "endMs": 2033
+    },
+    {
+     "text": "होकर,",
+     "startMs": 2033,
+     "endMs": 2416
+    }
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/crickets-evening.wav",
+     "volume": 1.0,
+     "from": 9.0333
+    }
+   ]
+  },
+  {
+   "id": "10b",
+   "seconds": 3.2333,
+   "narration": "कमर पर हाथ रखे, इंतज़ार करने लगे।",
+   "highlight": [
+    "इंतज़ार"
+   ],
+   "captionY": 1640,
+   "image": "shots/shot-10b-v1.png",
+   "focus": [
+    30,
+    70
+   ],
+   "camera": "zoom-out",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 43.8
+   },
+   "words": [
+    {
+     "text": "कमर",
+     "startMs": 164,
+     "endMs": 497
+    },
+    {
+     "text": "पर",
+     "startMs": 497,
+     "endMs": 729
+    },
+    {
+     "text": "हाथ",
+     "startMs": 729,
+     "endMs": 992
+    },
+    {
+     "text": "रखे,",
+     "startMs": 992,
+     "endMs": 1254
+    },
+    {
+     "text": "इंतज़ार",
+     "startMs": 1635,
+     "endMs": 2040
+    },
+    {
+     "text": "करने",
+     "startMs": 2040,
+     "endMs": 2356
+    },
+    {
+     "text": "लगे।",
+     "startMs": 2356,
+     "endMs": 2585
+    }
+   ],
+   "effects": [
+    "fireflies"
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/crickets-evening.wav",
+     "volume": 1.0,
+     "from": 11.6333
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "seconds": 4.5333,
+   "narration": "सेवा पूरी हुई, तो प्रसन्न कृष्ण ने वरदान माँगने को कहा।",
+   "highlight": [
+    "वरदान"
+   ],
+   "captionY": 1640,
+   "image": "shots/shot-11-v1.webp",
+   "focus": [
+    35,
+    70
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 47.0333
+   },
+   "words": [
+    {
+     "text": "सेवा",
+     "startMs": 614,
+     "endMs": 942
+    },
+    {
+     "text": "पूरी",
+     "startMs": 942,
+     "endMs": 1270
+    },
+    {
+     "text": "हुई,",
+     "startMs": 1270,
+     "endMs": 1564
+    },
+    {
+     "text": "तो",
+     "startMs": 1564,
+     "endMs": 1445
+    },
+    {
+     "text": "प्रसन्न",
+     "startMs": 1745,
+     "endMs": 2118
+    },
+    {
+     "text": "कृष्ण",
+     "startMs": 2118,
+     "endMs": 2379
+    },
+    {
+     "text": "ने",
+     "startMs": 2379,
+     "endMs": 2260
+    },
+    {
+     "text": "वरदान",
+     "startMs": 2560,
+     "endMs": 3080
+    },
+    {
+     "text": "माँगने",
+     "startMs": 3080,
+     "endMs": 3521
+    },
+    {
+     "text": "को",
+     "startMs": 3521,
+     "endMs": 3702
+    },
+    {
+     "text": "कहा।",
+     "startMs": 3702,
+     "endMs": 3996
+    }
+   ],
+   "effects": [
+    "glow",
+    "fireflies"
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/crickets-evening.wav",
+     "volume": 1.0,
+     "from": 14.8666
+    },
+    {
+     "file": "audio/sfx/chime.wav",
+     "volume": 1.0,
+     "at": 2.56
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "seconds": 6.1,
+   "narration": "पुंडलिक बोला, आप इसी रूप में यहीं रहिए, और भक्तों को आशीर्वाद दीजिए।",
+   "highlight": [
+    "यहीं",
+    "रहिए"
+   ],
+   "captionY": 1620,
+   "image": "shots/shot-12-v1.png",
+   "focus": [
+    50,
+    30
+   ],
+   "camera": "zoom-in",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 51.5667
+   },
+   "words": [
+    {
+     "text": "पुंडलिक",
+     "startMs": 545,
+     "endMs": 1045
+    },
+    {
+     "text": "बोला,",
+     "startMs": 1045,
+     "endMs": 1082
+    },
+    {
+     "text": "आप",
+     "startMs": 1382,
+     "endMs": 1684
+    },
+    {
+     "text": "इसी",
+     "startMs": 1684,
+     "endMs": 1986
+    },
+    {
+     "text": "रूप",
+     "startMs": 1986,
+     "endMs": 2288
+    },
+    {
+     "text": "में",
+     "startMs": 2288,
+     "endMs": 2174
+    },
+    {
+     "text": "यहीं",
+     "startMs": 2474,
+     "endMs": 2776
+    },
+    {
+     "text": "रहिए,",
+     "startMs": 2776,
+     "endMs": 3159
+    },
+    {
+     "text": "और",
+     "startMs": 3772,
+     "endMs": 4027
+    },
+    {
+     "text": "भक्तों",
+     "startMs": 4027,
+     "endMs": 4315
+    },
+    {
+     "text": "को",
+     "startMs": 4315,
+     "endMs": 4192
+    },
+    {
+     "text": "आशीर्वाद",
+     "startMs": 4492,
+     "endMs": 5068
+    },
+    {
+     "text": "दीजिए।",
+     "startMs": 5068,
+     "endMs": 5467
+    }
+   ],
+   "effects": [
+    "glow"
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/crickets-evening.wav",
+     "volume": 1.0,
+     "from": 19.3999
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "seconds": 4.9667,
+   "narration": "कहते हैं, तभी से विठ्ठल रखुमाई के साथ पंढरपुर में विराजते हैं।",
+   "highlight": [
+    "विठ्ठल"
+   ],
+   "captionY": 1630,
+   "image": "shots/shot-13-v1.png",
+   "focus": [
+    50,
+    45
+   ],
+   "camera": "zoom-out",
+   "voice": {
+    "file": "audio/narration-loud.wav",
+    "from": 57.6667
+   },
+   "words": [
+    {
+     "text": "कहते",
+     "startMs": 599,
+     "endMs": 1044
+    },
+    {
+     "text": "हैं,",
+     "startMs": 1044,
+     "endMs": 1242
+    },
+    {
+     "text": "तभी",
+     "startMs": 1242,
+     "endMs": 1563
+    },
+    {
+     "text": "से",
+     "startMs": 1563,
+     "endMs": 1461
+    },
+    {
+     "text": "विठ्ठल",
+     "startMs": 1761,
+     "endMs": 2170
+    },
+    {
+     "text": "रखुमाई",
+     "startMs": 2170,
+     "endMs": 2776
+    },
+    {
+     "text": "के",
+     "startMs": 2776,
+     "endMs": 2974
+    },
+    {
+     "text": "साथ",
+     "startMs": 2974,
+     "endMs": 2995
+    },
+    {
+     "text": "पंढरपुर",
+     "startMs": 3295,
+     "endMs": 3951
+    },
+    {
+     "text": "में",
+     "startMs": 3951,
+     "endMs": 4149
+    },
+    {
+     "text": "विराजते",
+     "startMs": 4149,
+     "endMs": 4755
+    },
+    {
+     "text": "हैं।",
+     "startMs": 4755,
+     "endMs": 4953
+    }
+   ],
+   "effects": [
+    "glow",
+    "petals"
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/bell.wav",
+     "volume": 0.9
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "seconds": 4,
+   "narration": "पुंडलिक और विठ्ठल श्रीधर का पांडुरंग माहात्म्य (एक परंपरा)",
+   "highlight": [
+    "पुंडलिक",
+    "और",
+    "विठ्ठल"
+   ],
+   "captionY": 760,
+   "image": "shots/shot-14-v1.png",
+   "focus": [
+    50,
+    60
+   ],
+   "camera": "zoom-in",
+   "effects": [
+    "glow"
+   ],
+   "words": [
+    {
+     "text": "पुंडलिक",
+     "startMs": 200,
+     "endMs": 320
+    },
+    {
+     "text": "और",
+     "startMs": 320,
+     "endMs": 440
+    },
+    {
+     "text": "विठ्ठल",
+     "startMs": 440,
+     "endMs": 560
+    },
+    {
+     "text": "श्रीधर",
+     "startMs": 2000,
+     "endMs": 4000
+    },
+    {
+     "text": "का",
+     "startMs": 2100,
+     "endMs": 4000
+    },
+    {
+     "text": "पांडुरंग",
+     "startMs": 2200,
+     "endMs": 4000
+    },
+    {
+     "text": "माहात्म्य",
+     "startMs": 2300,
+     "endMs": 4000
+    },
+    {
+     "text": "(एक",
+     "startMs": 2400,
+     "endMs": 4000
+    },
+    {
+     "text": "परंपरा)",
+     "startMs": 2500,
+     "endMs": 4000
+    }
+   ],
+   "sounds": [
+    {
+     "file": "audio/sfx/bell.wav",
+     "volume": 0.8,
+     "at": 0.1
+    }
+   ]
+  }
+ ]
+}
