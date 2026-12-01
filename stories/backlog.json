@@ -3,5 +3,26 @@
   "candidates": 100,
   "finishedBeforeFirstUpload": 30
  },
- "stories": []
+ "stories": [
+  {
+   "id": "maharashtra-001",
+   "region": "Maharashtra",
+   "title": "पुंडलिक और विठ्ठल",
+   "kind": "temple",
+   "summary": "Pundalik is busy serving his parents when the god visits. He throws out a brick for the god to wait on, and the god is worshipped standing on it at Pandharpur as Vitthal.",
+   "sources": [
+    { "url": "https://en.wikipedia.org/wiki/Pundalik", "type": "blog", "checked": false },
+    { "url": "https://en.wikipedia.org/wiki/Vithoba", "type": "blog", "checked": false },
+    { "url": "https://vitthalrukminimandir.org/shrivitthal.php", "type": "temple", "checked": false }
+   ],
+   "uncertain": "Several versions exist; some have no brick. Why the god visits differs. Only the temple page says the brick was Indra. The temple page and Wikipedia differ on the icon's stone and what its right hand holds. Whether Pundalik was historical is disputed. Sridhara's Panduranga-Mahatmya is known here only through Wikipedia. Wikipedia pages are typed blog because no listed type fits. Owner picked the story on 2026-11-30.",
+   "hooks": [
+    "यह भगवान ईंट पर क्यों खड़े हैं?",
+    "एक बेटे ने भगवान से कहा, ज़रा रुकिए। फिर क्या हुआ?",
+    "पंढरपुर में भगवान किसका इंतज़ार करते हुए खड़े हैं?"
+   ],
+   "scores": { "fresh": 0, "hook": 0, "sources": 0, "visual": 0, "care": 0 },
+   "status": "scripted"
+  }
+ ]
 }

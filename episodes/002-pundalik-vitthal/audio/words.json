@@ -1,0 +1,1202 @@
+{
+ "audio": "narration.wav",
+ "durationMs": 62620,
+ "method": "pauses measured; word times between pauses estimated",
+ "shots": [
+  {
+   "shot": 1,
+   "speechStartMs": 0,
+   "speechEndMs": 3766
+  },
+  {
+   "shot": 2,
+   "speechStartMs": 5543,
+   "speechEndMs": 9194
+  },
+  {
+   "shot": 3,
+   "speechStartMs": 10238,
+   "speechEndMs": 14867
+  },
+  {
+   "shot": 4,
+   "speechStartMs": 16186,
+   "speechEndMs": 19890
+  },
+  {
+   "shot": 5,
+   "speechStartMs": 20986,
+   "speechEndMs": 23970
+  },
+  {
+   "shot": 6,
+   "speechStartMs": 25308,
+   "speechEndMs": 27976
+  },
+  {
+   "shot": 7,
+   "speechStartMs": 28897,
+   "speechEndMs": 31628
+  },
+  {
+   "shot": 8,
+   "speechStartMs": 32687,
+   "speechEndMs": 34492
+  },
+  {
+   "shot": 9,
+   "speechStartMs": 35492,
+   "speechEndMs": 40715
+  },
+  {
+   "shot": 10,
+   "speechStartMs": 41697,
+   "speechEndMs": 46385
+  },
+  {
+   "shot": 11,
+   "speechStartMs": 47647,
+   "speechEndMs": 51029
+  },
+  {
+   "shot": 12,
+   "speechStartMs": 52112,
+   "speechEndMs": 57034
+  },
+  {
+   "shot": 13,
+   "speechStartMs": 58266,
+   "speechEndMs": 62620
+  }
+ ],
+ "captions": [
+  {
+   "text": " पंढरपुर",
+   "startMs": 0,
+   "endMs": 860,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 1
+  },
+  {
+   "text": " में",
+   "startMs": 860,
+   "endMs": 1120,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 1
+  },
+  {
+   "text": " विठ्ठल",
+   "startMs": 1120,
+   "endMs": 1656,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 1
+  },
+  {
+   "text": " एक",
+   "startMs": 1656,
+   "endMs": 2029,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 1
+  },
+  {
+   "text": " ईंट",
+   "startMs": 2029,
+   "endMs": 2451,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 1
+  },
+  {
+   "text": " पर",
+   "startMs": 2451,
+   "endMs": 2824,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 1
+  },
+  {
+   "text": " क्यों",
+   "startMs": 2824,
+   "endMs": 3084,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 1
+  },
+  {
+   "text": " खड़े",
+   "startMs": 3084,
+   "endMs": 3506,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 1
+  },
+  {
+   "text": " हैं?",
+   "startMs": 3506,
+   "endMs": 3766,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 1
+  },
+  {
+   "text": " महाराष्ट्र",
+   "startMs": 5543,
+   "endMs": 6080,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " की",
+   "startMs": 6080,
+   "endMs": 6255,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " एक",
+   "startMs": 6255,
+   "endMs": 6508,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " कथा",
+   "startMs": 6508,
+   "endMs": 6793,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " के",
+   "startMs": 6793,
+   "endMs": 6968,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " अनुसार,",
+   "startMs": 6968,
+   "endMs": 7472,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " पुंडलिक",
+   "startMs": 7472,
+   "endMs": 7944,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " नाम",
+   "startMs": 7944,
+   "endMs": 8229,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " का",
+   "startMs": 8229,
+   "endMs": 8404,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " एक",
+   "startMs": 8404,
+   "endMs": 8657,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " युवक",
+   "startMs": 8657,
+   "endMs": 9019,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " था।",
+   "startMs": 9019,
+   "endMs": 9194,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 2
+  },
+  {
+   "text": " वह",
+   "startMs": 10238,
+   "endMs": 10544,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " अपनी",
+   "startMs": 10544,
+   "endMs": 11023,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " पत्नी",
+   "startMs": 11023,
+   "endMs": 11369,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " में",
+   "startMs": 11369,
+   "endMs": 11582,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " इतना",
+   "startMs": 11582,
+   "endMs": 12060,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " मगन",
+   "startMs": 12060,
+   "endMs": 12499,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " था",
+   "startMs": 12499,
+   "endMs": 12712,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " कि",
+   "startMs": 12712,
+   "endMs": 12885,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " बूढ़े",
+   "startMs": 12885,
+   "endMs": 13271,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " माता-पिता",
+   "startMs": 13271,
+   "endMs": 13963,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " को",
+   "startMs": 13963,
+   "endMs": 14175,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " भूल",
+   "startMs": 14175,
+   "endMs": 14521,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " गया।",
+   "startMs": 14521,
+   "endMs": 14867,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 3
+  },
+  {
+   "text": " फिर",
+   "startMs": 16186,
+   "endMs": 16449,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " उसकी",
+   "startMs": 16449,
+   "endMs": 16860,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " भेंट",
+   "startMs": 16860,
+   "endMs": 17158,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " ऋषि",
+   "startMs": 17158,
+   "endMs": 17421,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " कुक्कुट",
+   "startMs": 17421,
+   "endMs": 17798,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " से",
+   "startMs": 17798,
+   "endMs": 17981,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " हुई,",
+   "startMs": 17981,
+   "endMs": 18278,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " और",
+   "startMs": 18278,
+   "endMs": 18541,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " उसका",
+   "startMs": 18541,
+   "endMs": 18953,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " मन",
+   "startMs": 18953,
+   "endMs": 19216,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " बदल",
+   "startMs": 19216,
+   "endMs": 19593,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " गया।",
+   "startMs": 19593,
+   "endMs": 19890,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 4
+  },
+  {
+   "text": " अब",
+   "startMs": 20986,
+   "endMs": 21239,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 5
+  },
+  {
+   "text": " पुंडलिक",
+   "startMs": 21239,
+   "endMs": 21712,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 5
+  },
+  {
+   "text": " दिन-रात",
+   "startMs": 21712,
+   "endMs": 22219,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 5
+  },
+  {
+   "text": " माता-पिता",
+   "startMs": 22219,
+   "endMs": 22791,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 5
+  },
+  {
+   "text": " की",
+   "startMs": 22791,
+   "endMs": 22968,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 5
+  },
+  {
+   "text": " सेवा",
+   "startMs": 22968,
+   "endMs": 23287,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 5
+  },
+  {
+   "text": " करने",
+   "startMs": 23287,
+   "endMs": 23683,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 5
+  },
+  {
+   "text": " लगा।",
+   "startMs": 23683,
+   "endMs": 23970,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 5
+  },
+  {
+   "text": " उधर",
+   "startMs": 25308,
+   "endMs": 25687,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 6
+  },
+  {
+   "text": " रुक्मिणी",
+   "startMs": 25687,
+   "endMs": 26101,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 6
+  },
+  {
+   "text": " रूठकर",
+   "startMs": 26101,
+   "endMs": 26630,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 6
+  },
+  {
+   "text": " दंडीवन",
+   "startMs": 26630,
+   "endMs": 27159,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 6
+  },
+  {
+   "text": " चली",
+   "startMs": 27159,
+   "endMs": 27458,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 6
+  },
+  {
+   "text": " आई",
+   "startMs": 27458,
+   "endMs": 27792,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 6
+  },
+  {
+   "text": " थीं।",
+   "startMs": 27792,
+   "endMs": 27976,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 6
+  },
+  {
+   "text": " कृष्ण",
+   "startMs": 28897,
+   "endMs": 29161,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 7
+  },
+  {
+   "text": " उन्हें",
+   "startMs": 29161,
+   "endMs": 29459,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 7
+  },
+  {
+   "text": " खोजते",
+   "startMs": 29459,
+   "endMs": 29907,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 7
+  },
+  {
+   "text": " हुए",
+   "startMs": 29907,
+   "endMs": 30170,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 7
+  },
+  {
+   "text": " आए,",
+   "startMs": 30170,
+   "endMs": 30469,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 7
+  },
+  {
+   "text": " और",
+   "startMs": 30469,
+   "endMs": 30733,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 7
+  },
+  {
+   "text": " उन्हें",
+   "startMs": 30733,
+   "endMs": 31031,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 7
+  },
+  {
+   "text": " मना",
+   "startMs": 31031,
+   "endMs": 31329,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 7
+  },
+  {
+   "text": " लिया।",
+   "startMs": 31329,
+   "endMs": 31628,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 7
+  },
+  {
+   "text": " फिर",
+   "startMs": 32687,
+   "endMs": 32952,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 8
+  },
+  {
+   "text": " वे",
+   "startMs": 32952,
+   "endMs": 33136,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 8
+  },
+  {
+   "text": " पुंडलिक",
+   "startMs": 33136,
+   "endMs": 33630,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 8
+  },
+  {
+   "text": " के",
+   "startMs": 33630,
+   "endMs": 33814,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 8
+  },
+  {
+   "text": " घर",
+   "startMs": 33814,
+   "endMs": 34078,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 8
+  },
+  {
+   "text": " पहुँचे।",
+   "startMs": 34078,
+   "endMs": 34492,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 8
+  },
+  {
+   "text": " पर",
+   "startMs": 35492,
+   "endMs": 35699,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " पुंडलिक",
+   "startMs": 35699,
+   "endMs": 36086,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " सेवा",
+   "startMs": 36086,
+   "endMs": 36347,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " में",
+   "startMs": 36347,
+   "endMs": 36491,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " लगा",
+   "startMs": 36491,
+   "endMs": 36725,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " था।",
+   "startMs": 36725,
+   "endMs": 36869,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " उसने",
+   "startMs": 37655,
+   "endMs": 38070,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " एक",
+   "startMs": 38070,
+   "endMs": 38336,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " ईंट",
+   "startMs": 38336,
+   "endMs": 38636,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " बाहर",
+   "startMs": 38636,
+   "endMs": 39052,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " फेंकी,",
+   "startMs": 39052,
+   "endMs": 39387,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " कि",
+   "startMs": 39387,
+   "endMs": 39537,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " प्रभु,",
+   "startMs": 39537,
+   "endMs": 39803,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " इस",
+   "startMs": 39803,
+   "endMs": 40068,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " पर",
+   "startMs": 40068,
+   "endMs": 40334,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " रुकिए।",
+   "startMs": 40334,
+   "endMs": 40715,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 9
+  },
+  {
+   "text": " और",
+   "startMs": 41697,
+   "endMs": 41942,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " भगवान",
+   "startMs": 41942,
+   "endMs": 42433,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " ईंट",
+   "startMs": 42433,
+   "endMs": 42710,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " पर",
+   "startMs": 42710,
+   "endMs": 42955,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " खड़े",
+   "startMs": 42955,
+   "endMs": 43233,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " होकर,",
+   "startMs": 43233,
+   "endMs": 43616,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " कमर",
+   "startMs": 43964,
+   "endMs": 44297,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " पर",
+   "startMs": 44297,
+   "endMs": 44529,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " हाथ",
+   "startMs": 44529,
+   "endMs": 44792,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " रखे,",
+   "startMs": 44792,
+   "endMs": 45054,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " इंतज़ार",
+   "startMs": 45435,
+   "endMs": 45840,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " करने",
+   "startMs": 45840,
+   "endMs": 46156,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " लगे।",
+   "startMs": 46156,
+   "endMs": 46385,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 10
+  },
+  {
+   "text": " सेवा",
+   "startMs": 47647,
+   "endMs": 47975,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " पूरी",
+   "startMs": 47975,
+   "endMs": 48303,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " हुई,",
+   "startMs": 48303,
+   "endMs": 48597,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " तो",
+   "startMs": 48597,
+   "endMs": 48778,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " प्रसन्न",
+   "startMs": 48778,
+   "endMs": 49151,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " कृष्ण",
+   "startMs": 49151,
+   "endMs": 49412,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " ने",
+   "startMs": 49412,
+   "endMs": 49593,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " वरदान",
+   "startMs": 49593,
+   "endMs": 50113,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " माँगने",
+   "startMs": 50113,
+   "endMs": 50554,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " को",
+   "startMs": 50554,
+   "endMs": 50735,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " कहा।",
+   "startMs": 50735,
+   "endMs": 51029,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 11
+  },
+  {
+   "text": " पुंडलिक",
+   "startMs": 52112,
+   "endMs": 52612,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " बोला,",
+   "startMs": 52612,
+   "endMs": 52949,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " आप",
+   "startMs": 52949,
+   "endMs": 53251,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " इसी",
+   "startMs": 53251,
+   "endMs": 53553,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " रूप",
+   "startMs": 53553,
+   "endMs": 53855,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " में",
+   "startMs": 53855,
+   "endMs": 54041,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " यहीं",
+   "startMs": 54041,
+   "endMs": 54343,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " रहिए,",
+   "startMs": 54343,
+   "endMs": 54726,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " और",
+   "startMs": 55339,
+   "endMs": 55594,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " भक्तों",
+   "startMs": 55594,
+   "endMs": 55882,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " को",
+   "startMs": 55882,
+   "endMs": 56059,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " आशीर्वाद",
+   "startMs": 56059,
+   "endMs": 56635,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " दीजिए।",
+   "startMs": 56635,
+   "endMs": 57034,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 12
+  },
+  {
+   "text": " कहते",
+   "startMs": 58266,
+   "endMs": 58711,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " हैं,",
+   "startMs": 58711,
+   "endMs": 58909,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " तभी",
+   "startMs": 58909,
+   "endMs": 59230,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " से",
+   "startMs": 59230,
+   "endMs": 59428,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " विठ्ठल",
+   "startMs": 59428,
+   "endMs": 59837,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " रखुमाई",
+   "startMs": 59837,
+   "endMs": 60443,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " के",
+   "startMs": 60443,
+   "endMs": 60641,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " साथ",
+   "startMs": 60641,
+   "endMs": 60962,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " पंढरपुर",
+   "startMs": 60962,
+   "endMs": 61618,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " में",
+   "startMs": 61618,
+   "endMs": 61816,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " विराजते",
+   "startMs": 61816,
+   "endMs": 62422,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  },
+  {
+   "text": " हैं।",
+   "startMs": 62422,
+   "endMs": 62620,
+   "timestampMs": null,
+   "confidence": null,
+   "shot": 13
+  }
+ ]
+}
