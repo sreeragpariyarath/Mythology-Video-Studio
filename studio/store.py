@@ -9,6 +9,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import time
 from pathlib import Path
 
@@ -330,16 +331,63 @@ def stages(episode):
         return "done" if total and done == total else ("partial" if done else "todo")
 
     voice_ok = voice.exists() and mtime(words) >= mtime(voice)
+    made = episode.get("rendered", {})
+    now = fingerprint(episode)
+
+    def video(file, kind):
+        if not file.exists():
+            return "todo"
+        return "done" if made.get(kind) in (now, None if kind not in made else "") else "partial"
     return {
         "script": "done" if episode["script"]["approved"] else ("partial" if lines else "todo"),
         "characters": level(sum(1 for c in chars if c.get("sheet")), len(chars)) if chars else
         ("done" if episode["script"]["approved"] else "todo"),
         "pictures": level(sum(1 for s in pictures if s.get("image")), len(pictures)),
         "voice": "done" if voice_ok else ("partial" if voice.exists() else "todo"),
-        "draft": "done" if draft.exists() else "todo",
-        "final": "done" if final.exists() and mtime(final) >= mtime(draft) - 1 else ("partial" if final.exists() else "todo"),
+        # a video is out of date when the voice, timings or pictures differ from when it was made
+        "draft": video(draft, "draft"),
+        "final": video(final, "final"),
         "checks": level(sum(1 for k, _ in PUBLISH_CHECKS if episode["checks"].get(k)), len(PUBLISH_CHECKS)),
+        "saved": saved_state(episode["id"]),
     }
+
+
+def fingerprint(episode):
+    """Changes when the voice, timings, pictures or shot settings change; not when files are only touched."""
+    import hashlib
+    path = folder(episode["id"])
+    digest = hashlib.sha1()
+    for rel in ["audio/narration.wav", "audio/words.json"] + [s.get("image") or "" for s in episode["shots"]] + \
+            [(episode.get("titleCard") or {}).get("image") or ""]:
+        file = path / rel if rel else None
+        digest.update(rel.encode())
+        if file and file.is_file():
+            stat = file.stat()
+            digest.update(str(stat.st_size).encode())
+            with file.open("rb") as handle:
+                digest.update(handle.read(65536))
+                handle.seek(max(0, stat.st_size - 65536))
+                digest.update(handle.read())
+    shots = [{k: s.get(k) for k in ("camera", "focus", "captionY", "highlight", "effects", "ambience", "sfx")}
+             for s in episode["shots"]]
+    digest.update(json.dumps(shots, ensure_ascii=False, sort_keys=True).encode())
+    return digest.hexdigest()[:16]
+
+
+def saved_state(episode_id):
+    """done: every episode file is committed and in main on GitHub; partial: saved but not merged."""
+    def git(*args):
+        try:
+            result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                                    errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            return result.stdout.strip() if result.returncode == 0 else None
+        except OSError:
+            return None
+    rel = f"episodes/{episode_id}"
+    if not git("ls-files", rel) or git("status", "--porcelain", "--", rel):
+        return "todo"
+    in_main = git("ls-tree", "-r", "--name-only", "origin/main", "--", rel)
+    return "done" if in_main else "partial"
 
 
 # ---------------------------------------------------------------- script

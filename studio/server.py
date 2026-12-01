@@ -9,6 +9,7 @@ import re
 import socket
 import sys
 import tempfile
+import time
 import traceback
 import webbrowser
 from http import HTTPStatus
@@ -26,6 +27,7 @@ HOST, PORT = "127.0.0.1", 8765
 STATIC = Path(__file__).resolve().parent / "static"
 ALLOWED_HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 MAX_UPLOAD = 200 * 1024 * 1024
+LOG = ROOT / "output" / "studio.log"
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("text/javascript", ".js")
 
@@ -39,6 +41,19 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, *args):
         pass
+
+    def not_found(self):
+        with LOG.open("a", encoding="utf-8") as log:
+            log.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} not found {self.command} {self.path[:120]}\n")
+        self.send_json({"error": f"Not found: {unquote(self.path)[:120]}"}, HTTPStatus.NOT_FOUND)
+
+    def refuse(self):
+        note = f"{self.command} {self.path[:80]} Host={self.headers.get('Host')} Origin={self.headers.get('Origin')}"
+        print("Refused:", note, flush=True)
+        with LOG.open("a", encoding="utf-8") as log:
+            log.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} refused {note}\n")
+        self.send_json({"error": "The Studio refused this request (" + note + "). Open the Studio at "
+                        f"http://127.0.0.1:{PORT}/ and try again."}, HTTPStatus.FORBIDDEN)
 
     # ------------------------------------------------------------ helpers
 
@@ -59,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def send_file(self, path):
         if not path.is_file():
-            return self.send_error(HTTPStatus.NOT_FOUND)
+            return self.not_found()
         size = path.stat().st_size
         start, end = 0, size - 1
         found = re.match(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
@@ -106,7 +121,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if not self.allowed():
-            return self.send_error(HTTPStatus.FORBIDDEN)
+            return self.refuse()
         url = urlparse(self.path)
         route = unquote(url.path)
         try:
@@ -139,7 +154,7 @@ class Handler(BaseHTTPRequestHandler):
             found = re.fullmatch(r"/api/ep/([^/]+)", route)
             if found:
                 return self.send_json(episode_view(found.group(1)))
-            self.send_error(HTTPStatus.NOT_FOUND)
+            self.not_found()
         except StudioError as error:
             self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
         except Exception as error:  # noqa: BLE001
@@ -148,7 +163,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if not self.allowed():
-            return self.send_error(HTTPStatus.FORBIDDEN)
+            return self.refuse()
         url = urlparse(self.path)
         route = unquote(url.path)
         query = {k: v[0] for k, v in parse_qs(url.query).items()}
@@ -158,6 +173,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
         except Exception as error:  # noqa: BLE001
             traceback.print_exc()
+            with LOG.open("a", encoding="utf-8") as log:
+                log.write(time.strftime("%Y-%m-%d %H:%M:%S ") + self.path[:80] + "\n" + traceback.format_exc())
             self.send_json({"error": f"Something went wrong: {error}"}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def post(self, route, query):

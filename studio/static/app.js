@@ -35,14 +35,19 @@ function toast(text, bad = false) {
 }
 
 async function api(path, body, raw) {
-  const options = body === undefined ? {} : {
+  const options = body === undefined && !raw ? {} : {
     method: 'POST',
     headers: raw ? { 'X-Filename': encodeURIComponent(raw.name) } : { 'Content-Type': 'application/json' },
     body: raw ? raw : JSON.stringify(body),
   };
-  const response = await fetch(path, options);
-  const data = await response.json().catch(() => ({ error: 'The Studio did not answer. Is its window still open?' }));
-  if (!response.ok || data.error) throw new Error(data.error || 'Something went wrong.');
+  let response;
+  try {
+    response = await fetch(path, options);
+  } catch {
+    throw new Error('The Studio did not answer. Is its black window still open? If not, open Mythology Studio again.');
+  }
+  const data = await response.json().catch(() => ({ error: `The Studio sent an unexpected answer (${response.status}). Press F5 and try again.` }));
+  if (!response.ok || data.error) throw new Error((data.error || 'Something went wrong.') + (response.status === 404 ? ` [${options.method || 'GET'} ${path.split('?')[0]}]` : ''));
   return data;
 }
 
@@ -133,17 +138,61 @@ async function poll() {
   route();
 }
 
+// What each task does, in plain words. "match" is the start of the step message the Studio sends.
+const PLANS = {
+  'Making the voice': { time: 'about 1 minute', next: 'Listen to the new voice below. Check it is Hindi and every name sounds right.', steps: [
+    ['Asking Google', 'Google reads your script aloud'], ['Removing noise', 'Remove noise at the end'],
+    ['Checking that the voice speaks Hindi', 'Check it is Hindi'],
+    ['Measuring', 'Find where each line starts and ends']] },
+  'Adding the recording': { time: 'under a minute', next: 'Listen to the recording below and check the line times.', steps: [
+    ['Converting', 'Prepare the recording'], ['Measuring', 'Find where each line starts and ends']] },
+  'Measuring timings': { time: 'a few seconds', next: 'Check the line times below.', steps: [['Measuring', 'Find where each line starts and ends']] },
+  'Checking pronunciation': { time: 'about 1 minute', next: 'Listen to the words listed below.', steps: [['Listening', 'Whisper listens to the voice']] },
+  'Making the draft video': { time: '1–3 minutes', next: 'Watch the draft video below.', steps: [
+    ['Measuring', 'Check the voice timings'], ['Making the sound effects', 'Make the sound effects'],
+    ['Preparing', 'Put pictures, captions and sounds in order'], ['Making the draft', 'Build the video, frame by frame'],
+    ['Making still frames', 'Make still frames for checking']] },
+  'Making the final video': { time: '2–5 minutes', next: 'Watch the final video below, then tick the checks.', steps: [
+    ['Measuring', 'Check the voice timings'], ['Making the sound effects', 'Make the sound effects'],
+    ['Preparing', 'Put pictures, captions and sounds in order'], ['Making the final', 'Build the sharp video, frame by frame']] },
+  'Backing up the video': { time: 'a few seconds', next: 'The video is copied.', steps: [['Copying', 'Copy the video']] },
+  'Saving to GitHub': { time: 'under a minute', next: 'Saved and merged. Nothing more to do here.', steps: [
+    ['Using a new branch', 'Prepare'], ['Saving the episode', 'Save the episode files'],
+    ['Uploading', 'Upload to GitHub'], ['Opening a pull request', 'Open a pull request'],
+    ['Merging', 'Merge into the main version'], ['Updating', 'Update this PC']] },
+  'Merging on GitHub': { time: 'under a minute', next: 'The episode is now in the main version.', steps: [
+    ['Merging', 'Merge on GitHub'], ['Updating', 'Update this PC']] },
+};
+
+const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
 function showJob(job) {
+  const plan = PLANS[job.title] || { time: '', next: '', steps: [] };
+  const said = job.log.filter(l => l.startsWith('— ')).map(l => l.slice(2));
+  const last = said[said.length - 1] || '';
+  let current = plan.steps.findIndex(([match]) => last.startsWith(match));
+  if (job.status === 'done') current = plan.steps.length;
+  const running = job.status === 'running';
+  const head = running ? `Working… ${job.title}` : job.status === 'done' ? `Done: ${job.title}` : `Stopped: ${job.title}`;
   jobBox.hidden = false;
   jobBox.className = 'job ' + job.status;
   jobBox.replaceChildren(...[
-    h('div', { class: 'row spread' },
-      h('strong', {}, job.status === 'running' ? '⏳ ' : job.status === 'done' ? '✅ ' : '⚠️ ', job.title),
-      h('span', { class: 'muted' }, `${job.seconds}s`),
-      job.status !== 'running' && h('button', { onclick: () => { jobBox.hidden = true; } }, 'Close')),
-    h('div', {}, job.status === 'failed' ? h('span', { class: 'error' }, job.error) : job.step),
-    job.progress !== null && job.status === 'running' && h('div', { class: 'bar' }, h('div', { style: `width:${job.progress}%` })),
-    h('details', {}, h('summary', {}, 'Details'), h('pre', {}, job.log.join('\n')))].filter(Boolean));
+    h('div', { class: 'job-head' },
+      h('span', { class: 'job-icon' }, running ? h('span', { class: 'spin' }) : job.status === 'done' ? '✓' : '!'),
+      h('div', { class: 'job-title' }, h('strong', {}, head),
+        h('span', { class: 'muted' }, running ? `${clock(job.seconds)} so far${plan.time ? ` · usually ${plan.time}` : ''} · you can keep reading, but don't close the Studio`
+          : `took ${clock(job.seconds)}`)),
+      !running && h('button', { onclick: () => { jobBox.hidden = true; } }, 'Close')),
+    running && h('div', { class: 'bar' + (job.progress === null ? ' busy' : '') },
+      h('div', { style: job.progress === null ? '' : `width:${job.progress}%` })),
+    running && job.progress !== null && h('p', { class: 'muted small' }, job.step),
+    plan.steps.length > 0 && h('ol', { class: 'job-steps' }, plan.steps.map(([, label], i) => {
+      const state = i < current ? 'done' : i === current && running ? 'now' : job.status === 'failed' && i === current ? 'bad' : 'todo';
+      return h('li', { class: state }, h('span', { class: 'mark' }, state === 'done' ? '✓' : state === 'now' ? '' : state === 'bad' ? '!' : ''), label);
+    })),
+    job.status === 'failed' && h('div', { class: 'job-msg bad' }, h('strong', {}, 'What happened: '), job.error),
+    job.status === 'done' && plan.next && h('div', { class: 'job-msg good' }, h('strong', {}, 'Next: '), plan.next),
+    h('details', {}, h('summary', {}, 'Technical details'), h('pre', {}, job.log.join('\n')))].filter(Boolean));
 }
 
 // ------------------------------------------------------------------ pages
@@ -224,9 +273,9 @@ function tasks(ep) {
     title: `Picture ${i + 1} of ${ep.shots.length + 1}`, done: !!s.image }));
   if (ep.titleCard) list.push({ key: 'title', item: ep.titleCard, title: `Picture ${ep.shots.length + 1} of ${ep.shots.length + 1}: title`, done: !!ep.titleCard.image });
   list.push({ key: 'voice', title: 'Make the voice', done: ep.stages.voice === 'done' });
-  list.push({ key: 'draft', title: 'Make and watch the draft video', done: ep.files.draft });
-  list.push({ key: 'final', title: 'Final video and checks', done: ep.files.final && ep.stages.checks === 'done' });
-  list.push({ key: 'save', title: 'Save and back up', done: false });
+  list.push({ key: 'draft', title: 'Make and watch the draft video', done: ep.stages.draft === 'done' });
+  list.push({ key: 'final', title: 'Final video and checks', done: ep.stages.final === 'done' && ep.stages.checks === 'done' });
+  list.push({ key: 'save', title: 'Save on GitHub', done: ep.stages.saved === 'done' });
   return list;
 }
 
@@ -269,6 +318,7 @@ function taskBody(ep, task) {
     case 'draft': return h('div', {},
       bigStep(1, 'Make the draft video', h('button', { class: 'primary', onclick: () => startJob(`/api/ep/${ep.id}/draft`) }, '🎬 Make the draft video'),
         h('p', { class: 'muted' }, 'Takes 1–2 minutes. It is half size, so it looks blurry.')),
+      ep.stages.draft === 'partial' && h('p', { class: 'error' }, 'The draft below is out of date: the voice or a picture changed after it was made. Make it again.'),
       ep.files.draft && bigStep(2, 'Watch it', h('video', { controls: true, src: `/video/${ep.id}-draft.mp4?t=${Date.now()}` })),
       ep.files.draft && bigStep(3, 'Something to change?', h('p', { class: 'muted' }, 'Camera, captions, gold words and sounds can be changed shot by shot.'),
         h('a', { class: 'button', href: `#/ep/${ep.id}/video` }, 'Open video settings')));
@@ -283,10 +333,12 @@ async function wizardPage(id, index) {
   const list = tasks(ep);
   let n = Number.isInteger(index) ? index : list.findIndex(t => !t.done);
   if (n < 0 || n >= list.length) n = list.length - 1;
+  // keep this step in the address, so a finished task does not jump to another step
+  history.replaceState(null, '', `#/ep/${id}/do/${n}`);
   const task = list[n];
   const done = list.filter(t => t.done).length;
   const go = i => { location.hash = `#/ep/${id}/do/${i}`; };
-  app.replaceChildren(
+  app.replaceChildren(...[
     h('div', { class: 'row spread' }, h('a', { href: '#/' }, '← All videos'),
       h('a', { href: `#/ep/${id}/script` }, 'Show all details')),
     h('h1', { class: 'hi' }, ep.title || ep.id),
@@ -297,13 +349,17 @@ async function wizardPage(id, index) {
         task.done && h('span', { class: 'badge ok' }, 'Done')),
       h('h2', { style: 'margin-top:.4rem' }, task.title),
       taskBody(ep, task)),
+    task.done && list.some(t => !t.done) && h('div', { class: 'card next' },
+      h('strong', {}, 'Still to do: '), list.map((t, i) => [t, i]).filter(([t]) => !t.done).map(([t, i]) =>
+        h('a', { href: `#/ep/${id}/do/${i}`, style: 'margin-right:1rem' }, `Step ${i + 1}: ${t.title}`))),
+    task.done && list.every(t => t.done) && h('div', { class: 'card next' }, '🎉 All steps are done for this video.'),
     h('div', { class: 'row spread' },
       h('button', { disabled: n === 0, onclick: () => go(n - 1) }, '← Back'),
       h('button', { class: task.done ? 'primary' : '', disabled: n === list.length - 1, onclick: () => go(n + 1) },
         task.done ? 'Next step →' : 'Skip for now →')),
     h('details', { class: 'card' }, h('summary', {}, 'All steps'),
       h('ol', {}, list.map((t, i) => h('li', {}, dot(t.done ? 'done' : ''),
-        h('a', { href: `#/ep/${id}/do/${i}`, style: i === n ? 'font-weight:700' : '' }, t.title))))));
+        h('a', { href: `#/ep/${id}/do/${i}`, style: i === n ? 'font-weight:700' : '' }, t.title)))))].filter(Boolean));
 }
 
 async function episodePage(id, tab) {
@@ -393,8 +449,8 @@ function candidateBlock(ep, kind, target, candidate, checks, sheet) {
   const boxes = checks.map(c => h('input', { type: 'checkbox' }));
   const approve = h('button', { class: 'primary', disabled: true, onclick: async () => {
     if (await act(() => api(`/api/ep/${ep.id}/approve`, { kind, target }), 'Saved. On to the next step.')) {
-      if (inWizard) location.hash = `#/ep/${ep.id}`;
-      if (!inWizard || location.hash === `#/ep/${ep.id}`) route();
+      if (inWizard) history.replaceState(null, '', `#/ep/${ep.id}`);
+      route();
     }
   } }, '✅ Approve and save');
   boxes.forEach(b => b.addEventListener('change', () => { approve.disabled = !boxes.every(x => x.checked); }));
@@ -618,14 +674,16 @@ function saveTab(ep) {
     ? h('span', { class: 'ok' }, `Signed in to GitHub as ${s.github}.`)
     : h('span', { class: 'error' }, 'Not signed in to GitHub. See Settings.')));
   const result = lastJob[ep.id] && lastJob[ep.id].result;
+  const saved = ep.stages.saved;
   return h('div', {},
+    saved === 'done' && h('div', { class: 'job-msg good' }, '✅ This episode is saved on GitHub. Nothing more to do here. ' +
+      'If you change something later, press Save to GitHub again.'),
+    saved !== 'done' && h('div', { class: 'job-msg bad' }, 'This episode has changes that are not on GitHub yet ' +
+      '(for example, ticked checks). Press Save to GitHub once.'),
     h('div', { class: 'card' }, h('h3', {}, 'Save this episode on GitHub'), box,
-      h('p', {}, 'Saves the script, pictures, voice and settings (not the video). It opens a pull request you can check on GitHub.'),
-      h('button', { class: 'primary', onclick: () => confirm('Upload this episode to GitHub? The repository may be public.') && startJob(`/api/ep/${ep.id}/github-save`) }, '☁️ Save to GitHub'),
-      result && result.pr && h('p', {}, 'Pull request: ', h('a', { href: result.pr, target: '_blank' }, result.pr))),
-    h('div', { class: 'card' }, h('h3', {}, 'Finish: merge into the main version'),
-      h('p', { class: 'muted' }, 'Do this when the episode is finished and saved.'),
-      h('button', { onclick: () => confirm('Merge this episode into main on GitHub?') && startJob(`/api/ep/${ep.id}/github-merge`) }, 'Merge on GitHub')));
+      h('p', {}, 'One button does everything: saves the script, pictures, voice and settings (not the video) and merges them into the main version.'),
+      h('button', { class: 'primary', disabled: saved === 'done', onclick: () => confirm('Upload this episode to GitHub? The repository may be public.') && startJob(`/api/ep/${ep.id}/github-save`) }, '☁️ Save to GitHub'),
+      result && result.pr && h('p', {}, 'Pull request: ', h('a', { href: result.pr, target: '_blank' }, result.pr))));
 }
 
 // ------------------------------------------------------------------ stories
