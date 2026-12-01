@@ -1,0 +1,179 @@
+{
+ "title": "यदऋषि की तपस्या और भगवान नरसिंह के पाँच रूप",
+ "source": "स्रोत: श्री लक्ष्मी नरसिंह स्वामी देवस्थानम, यादगिरिगुट्टा की मंदिर परंपरा।",
+ "shots": [
+  {
+   "id": "1",
+   "line": 1,
+   "image": "shots/shot-01-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "2",
+   "line": 2,
+   "image": "shots/shot-02-v1.png",
+   "camera": "zoom-out",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": [
+    "यदऋषि"
+   ]
+  },
+  {
+   "id": "3",
+   "line": 3,
+   "image": "shots/shot-03-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "4",
+   "line": 4,
+   "image": "shots/shot-04-v1.png",
+   "camera": "zoom-out",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "5",
+   "line": 5,
+   "image": "shots/shot-05-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "6",
+   "line": 6,
+   "image": "shots/shot-06-v1.png",
+   "camera": "zoom-out",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "7",
+   "line": 7,
+   "image": "shots/shot-07-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "8",
+   "line": 8,
+   "image": "shots/shot-08-v1.png",
+   "camera": "zoom-out",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "9",
+   "line": 9,
+   "image": "shots/shot-09-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "10",
+   "line": 10,
+   "image": "shots/shot-10-v1.png",
+   "camera": "zoom-out",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "11",
+   "line": 11,
+   "image": "shots/shot-11-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  },
+  {
+   "id": "12",
+   "line": 12,
+   "image": "shots/shot-12-v1.png",
+   "camera": "zoom-out",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1620,
+   "highlight": []
+  }
+ ],
+ "titleCard": {
+  "id": "13",
+  "seconds": 4,
+  "image": "shots/shot-13-v1.png",
+  "camera": "zoom-in",
+  "focus": [
+   50,
+   60
+  ],
+  "captionY": 760,
+  "effects": [
+   "glow"
+  ]
+ },
+ "beds": [],
+ "sounds": [
+  {
+   "shot": "1",
+   "name": "bell"
+  },
+  {
+   "shot": "13",
+   "name": "bell",
+   "volume": 0.8,
+   "at": 0.1
+  }
+ ]
+}

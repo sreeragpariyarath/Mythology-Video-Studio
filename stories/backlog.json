@@ -11,9 +11,21 @@
    "kind": "temple",
    "summary": "Pundalik is busy serving his parents when the god visits. He throws out a brick for the god to wait on, and the god is worshipped standing on it at Pandharpur as Vitthal.",
    "sources": [
-    { "url": "https://en.wikipedia.org/wiki/Pundalik", "type": "blog", "checked": false },
-    { "url": "https://en.wikipedia.org/wiki/Vithoba", "type": "blog", "checked": false },
-    { "url": "https://vitthalrukminimandir.org/shrivitthal.php", "type": "temple", "checked": false }
+    {
+     "url": "https://en.wikipedia.org/wiki/Pundalik",
+     "type": "blog",
+     "checked": false
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Vithoba",
+     "type": "blog",
+     "checked": false
+    },
+    {
+     "url": "https://vitthalrukminimandir.org/shrivitthal.php",
+     "type": "temple",
+     "checked": false
+    }
    ],
    "uncertain": "Several versions exist; some have no brick. Why the god visits differs. Only the temple page says the brick was Indra. The temple page and Wikipedia differ on the icon's stone and what its right hand holds. Whether Pundalik was historical is disputed. Sridhara's Panduranga-Mahatmya is known here only through Wikipedia. Wikipedia pages are typed blog because no listed type fits. Owner picked the story on 2026-11-30.",
    "hooks": [
@@ -21,8 +33,344 @@
     "एक बेटे ने भगवान से कहा, ज़रा रुकिए। फिर क्या हुआ?",
     "पंढरपुर में भगवान किसका इंतज़ार करते हुए खड़े हैं?"
    ],
-   "scores": { "fresh": 0, "hook": 0, "sources": 0, "visual": 0, "care": 0 },
+   "scores": {
+    "fresh": 0,
+    "hook": 0,
+    "sources": 0,
+    "visual": 0,
+    "care": 0
+   },
    "status": "produced"
+  },
+  {
+   "id": "odisha-001",
+   "slug": "dashia-bauri-jagannath",
+   "region": "Odisha",
+   "title": "जब भगवान जगन्नाथ ने एक गरीब भक्त का नारियल स्वीकार किया",
+   "kind": "devotion",
+   "summary": "Dashia Bauri was a poor weaver and devoted follower of Lord Jagannath. Unable to enter the Puri temple because of caste restrictions, he sent a coconut with pilgrims as an offering. According to the legend, Jagannath extended his hands and accepted the coconut, demonstrating that devotion matters more than social status.",
+   "sources": [
+    {
+     "url": "https://magazines.odisha.gov.in/Orissareview/2014/Jun/engpdf/june_or_2014.pdf",
+     "type": "scholar",
+     "checked": false
+    },
+    {
+     "url": "https://magazines.odisha.gov.in/orissareview/2018/Jun-July/engpdf/june-july-or-2018.pdf",
+     "type": "scholar",
+     "checked": false
+    }
+   ],
+   "uncertain": "Different accounts describe the offering being made directly at the Lion Gate or through a priest. Some versions also include a later mango offering. The miraculous acceptance is a devotional belief, not independently verified history.",
+   "hooks": [
+    "क्या भगवान के लिए मंदिर के अंदर जाना ज़रूरी है?",
+    "एक गरीब भक्त के नारियल को भगवान ने कैसे स्वीकार किया?",
+    "जब मंदिर के दरवाज़े बंद थे, तब भगवान ने खुद अपने भक्त की भक्ति पहचान ली।"
+   ],
+   "scores": {
+    "fresh": 4,
+    "hook": 5,
+    "sources": 5,
+    "visual": 5,
+    "care": 3
+   },
+   "status": "candidate"
+  },
+  {
+   "id": "assam-001",
+   "slug": "usha-aniruddha-tezpur",
+   "region": "Assam",
+   "title": "उषा का सपना और चित्रलेखा का अद्भुत कौशल",
+   "kind": "folk",
+   "summary": "Princess Usha dreamed of a mysterious young man and fell in love with him. Her friend Chitralekha painted portraits until Usha recognized the man as Aniruddha, Krishna's grandson. Chitralekha brought Aniruddha to Usha, but their secret relationship eventually triggered a battle between Krishna and Banasura.",
+   "sources": [
+    {
+     "url": "https://sonitpur.assam.gov.in/about-us/history",
+     "type": "scholar",
+     "checked": false
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Usha_(mythology)",
+     "type": "blog",
+     "checked": false
+    }
+   ],
+   "uncertain": "The story appears in different Puranic and regional traditions. Details of Chitralekha's supernatural abilities, the romance and the battle vary. Its association with present-day Tezpur is a regional tradition.",
+   "hooks": [
+    "एक राजकुमारी ने सपने में किसी को देखा और उससे प्यार कर बैठी।",
+    "क्या एक चित्रकार किसी अनजान चेहरे से किसी इंसान को पहचान सकती थी?",
+    "एक सपना कैसे कृष्ण और बाणासुर के बीच युद्ध की वजह बन गया?"
+   ],
+   "scores": {
+    "fresh": 5,
+    "hook": 5,
+    "sources": 4,
+    "visual": 5,
+    "care": 2
+   },
+   "status": "candidate"
+  },
+  {
+   "id": "rajasthan-001",
+   "slug": "pabuji-and-kesar-kalami",
+   "region": "Rajasthan",
+   "title": "पाबूजी और केसर कालमी की प्रतिज्ञा",
+   "kind": "heroic",
+   "summary": "Pabuji is remembered in Rajasthan as a heroic folk figure and protector of pastoral communities. In a celebrated episode of his oral epic, he promises to protect Deval Charani and receives the extraordinary mare Kesar Kalami in return. His adventures became the subject of performances by Bhopa singers using illustrated Phad scrolls.",
+   "sources": [
+    {
+     "url": "https://searcharchives.bl.uk/catalog/040-004518324",
+     "type": "scholar",
+     "checked": false
+    },
+    {
+     "url": "https://timesofrajasthan.in/en/vibhutiyan/pabuji",
+     "type": "blog",
+     "checked": false
+    }
+   ],
+   "uncertain": "Pabuji's life is preserved through oral epics and later written accounts. His genealogy, supernatural origins, adventures and chronology differ between performances. The British Library catalogue documents an oral epic recording, not the historical events themselves.",
+   "hooks": [
+    "एक घोड़ी के लिए एक योद्धा ने अपनी पूरी ज़िंदगी दाँव पर क्यों लगा दी?",
+    "राजस्थान के लोकदेवता पाबूजी की सबसे बड़ी पहचान क्या थी?",
+    "क्या एक वचन किसी योद्धा की किस्मत बदल सकता है?"
+   ],
+   "scores": {
+    "fresh": 5,
+    "hook": 4,
+    "sources": 4,
+    "visual": 5,
+    "care": 3
+   },
+   "status": "candidate"
+  },
+  {
+   "id": "tamil-nadu-001",
+   "slug": "kannappa-nayanar-eyes",
+   "region": "Tamil Nadu",
+   "title": "कन्नप्प नयनार ने शिव के लिए अपनी आँखें क्यों दे दीं?",
+   "kind": "devotion",
+   "summary": "Thinnan, a hunter, discovered a Shiva lingam at Srikalahasti and began worshipping it in his own unconventional way. One day, he saw blood flowing from one of the deity's eyes and used his own eye to stop it. When the other eye began bleeding, he prepared to sacrifice his second eye, but Shiva intervened and blessed him. Thinnan became revered as Kannappa Nayanar.",
+   "sources": [
+    {
+     "url": "https://en.wikisource.org/wiki/The_story_of_saiva_saints/11._KANNAPPA_NAYANAR",
+     "type": "book",
+     "checked": false
+    },
+    {
+     "url": "https://library.bjp.org/jspui/bitstream/123456789/1577/1/Thiruvasagam%20%28English%20Version%29%20-%20G.U.%20Pope%20Manicka%20Vachagar.pdf",
+     "type": "book",
+     "checked": false
+    }
+   ],
+   "uncertain": "The story appears in Tamil Shaiva devotional literature, especially the Periya Puranam, and in Srikalahasti temple traditions. Details of how Kannappa identified the bleeding eye and prepared to sacrifice his second eye differ between tellings. It is a devotional account, not a documented historical event.",
+   "hooks": [
+    "अगर भगवान की मूर्ति की आँख से खून बहने लगे, तो एक भक्त क्या करेगा?",
+    "एक शिकारी ने शिव के लिए अपनी दोनों आँखें दाँव पर क्यों लगा दीं?",
+    "जब पूजा के सारे नियम पीछे छूट गए, तब भगवान ने किसकी भक्ति स्वीकार की?"
+   ],
+   "scores": {
+    "fresh": 4,
+    "hook": 5,
+    "sources": 5,
+    "visual": 5,
+    "care": 5
+   },
+   "status": "candidate"
+  },
+  {
+   "id": "maharashtra-002",
+   "slug": "eknath-and-thirsty-donkey",
+   "region": "Maharashtra",
+   "title": "संत एकनाथ और प्यासा गधा",
+   "kind": "wisdom",
+   "summary": "According to a popular story from the life of Sant Eknath, he was returning from a pilgrimage carrying sacred water from the Ganges. Along the way, he encountered a thirsty donkey struggling in the heat. Instead of preserving the water exclusively for its intended religious purpose, he gave it to the suffering animal. The episode teaches that compassion towards a living being can itself become an act of devotion.",
+   "sources": [
+    {
+     "url": "https://www.researchgate.net/publication/342837516_Chapter_2_Historical_Context",
+     "type": "scholar",
+     "checked": false
+    }
+   ],
+   "uncertain": "The episode is preserved in popular accounts of Eknath's life. The precise historical circumstances are not verified, and retellings differ in the pilgrimage and water details.",
+   "hooks": [
+    "संत एकनाथ ने गंगाजल एक प्यासे गधे को क्यों पिला दिया?",
+    "क्या किसी जानवर की प्यास बुझाना भी भगवान की पूजा हो सकती है?",
+    "जब सबको गंगाजल की पवित्रता की चिंता थी, तब एक संत ने क्या किया?"
+   ],
+   "scores": {
+    "fresh": 5,
+    "hook": 5,
+    "sources": 3,
+    "visual": 4,
+    "care": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "id": "karnataka-001",
+   "slug": "koti-chennaya-tulu-heroes",
+   "region": "Karnataka",
+   "title": "कोटि-चेनैया: अन्याय के विरुद्ध खड़े हुए दो भाई",
+   "kind": "heroic",
+   "summary": "Koti and Chennaya are twin brothers celebrated in the oral traditions of Tulu-speaking coastal Karnataka. Their story follows two brothers who face social injustice and conflict with powerful local authorities. Their courage, loyalty and tragic fate transformed them into revered cultural heroes, remembered through ritual performances and Tulu oral epics.",
+   "sources": [
+    {
+     "url": "https://www.jstor.org/stable/j.ctvckq3g8",
+     "type": "scholar",
+     "checked": false
+    },
+    {
+     "url": "https://www.jstor.org/stable/j.ctvckq3g8.6",
+     "type": "scholar",
+     "checked": false
+    }
+   ],
+   "uncertain": "The brothers' lives are preserved through multiple oral versions of the Tulu paddana tradition. Their genealogy, the precise causes of their conflict and the circumstances of their deaths differ between versions. They should be presented as legendary cultural heroes rather than historically verified individuals.",
+   "hooks": [
+    "दो भाइयों ने ऐसा कौन-सा अन्याय देखा कि पूरा इलाका उनकी कहानी याद रखने लगा?",
+    "क्या दो साधारण भाई एक शक्तिशाली व्यवस्था को चुनौती दे सकते थे?",
+    "कर्नाटक के दो लोकनायकों की कहानी आज भी गीतों में क्यों जीवित है?"
+   ],
+   "scores": {
+    "fresh": 5,
+    "hook": 4,
+    "sources": 5,
+    "visual": 5,
+    "care": 3
+   },
+   "status": "candidate"
+  },
+  {
+   "id": "gujarat-001",
+   "slug": "bodana-and-ranchhodrai",
+   "region": "Gujarat",
+   "title": "भक्त बोडाणा के साथ द्वारका से डाकोर क्यों आए श्रीकृष्ण?",
+   "kind": "temple",
+   "summary": "Bodana was an elderly devotee of Krishna who, according to the Dakor temple legend, regularly travelled to Dwarka for darshan. As he grew older, Krishna is said to have accompanied him in the form of the deity's idol to Dakor. When priests from Dwarka pursued them to recover the idol, Bodana's wife Gangabai offered her little gold nose-ring as compensation. In the miraculous weighing, the idol became as light as the nose-ring, allowing it to remain at Dakor.",
+   "sources": [
+    {
+     "url": "https://ranchhodraiji.org/history",
+     "type": "temple",
+     "checked": false
+    },
+    {
+     "url": "https://censusindia.gov.in/nada/index.php/catalog/28511/download/31693/22582_1961_KAL.pdf",
+     "type": "scholar",
+     "checked": false
+    }
+   ],
+   "uncertain": "The Dakor and Dwarka traditions differ on the date of the idol's journey, Bodana's fate and the weighing miracle. Some versions say Bodana was killed during the pursuit. These are temple legends, not independently verified historical events.",
+   "hooks": [
+    "क्या भगवान अपने बूढ़े भक्त के लिए खुद द्वारका छोड़ सकते हैं?",
+    "एक छोटे से सोने के नथ ने भगवान की मूर्ति का वजन कैसे बराबर कर दिया?",
+    "भक्त बोडाणा के प्रेम में श्रीकृष्ण डाकोर तक क्यों चले आए?"
+   ],
+   "scores": {
+    "fresh": 4,
+    "hook": 5,
+    "sources": 5,
+    "visual": 5,
+    "care": 3
+   },
+   "status": "candidate"
+  },
+  {
+   "id": "west-bengal-001",
+   "slug": "behula-and-lakhindar",
+   "region": "West Bengal",
+   "title": "बेहुला की वह यात्रा जिसने मृत्यु को भी चुनौती दी",
+   "kind": "folk",
+   "summary": "Behula's husband Lakhindar died from a snakebite on their wedding night, despite his father building an iron chamber to protect him from the snake goddess Manasa. Refusing to accept his death, Behula placed his body on a raft and travelled through dangerous waters to seek divine intervention. Her determination eventually moved the goddess, who restored Lakhindar's life and the lives of his brothers.",
+   "sources": [
+    {
+     "url": "https://en.banglapedia.org/index.php?lang=en&title=Behula",
+     "type": "scholar",
+     "checked": false
+    },
+    {
+     "url": "https://www.mdpi.com/2077-1444/10/1/53",
+     "type": "scholar",
+     "checked": false
+    }
+   ],
+   "uncertain": "The story belongs to the Bengali Manasamangal literary tradition, which has numerous versions. The length of Behula's journey, the divine encounters, the number of brothers restored and the final terms of Manasa's agreement differ between tellings.",
+   "hooks": [
+    "शादी की पहली रात ही पति की मृत्यु हो जाए, तो एक पत्नी क्या कर सकती है?",
+    "एक औरत अपने मृत पति को लेकर नदी में क्यों निकल पड़ी?",
+    "क्या बेहुला की भक्ति सचमुच मृत्यु को वापस लौटा सकती थी?"
+   ],
+   "scores": {
+    "fresh": 4,
+    "hook": 5,
+    "sources": 5,
+    "visual": 5,
+    "care": 4
+   },
+   "status": "candidate"
+  },
+  {
+   "id": "telangana-001",
+   "slug": "yadagirigutta-pancha-narasimha",
+   "region": "Telangana",
+   "title": "यदऋषि की तपस्या और भगवान नरसिंह के पाँच रूप",
+   "kind": "temple",
+   "summary": "According to the Yadagirigutta temple tradition, sage Yadarishi performed intense penance inside a cave on a hill with the blessings of Hanuman. Pleased with his devotion, Lord Narasimha appeared before him in five different forms. These manifestations became the foundation of the Pancha Narasimha tradition and the sacred identity of Yadagirigutta.",
+   "sources": [
+    {
+     "url": "https://yadagiriguttasrilakshminarasimhaswamy.org/history.html",
+     "type": "temple",
+     "checked": false
+    }
+   ],
+   "uncertain": "The account is based on temple tradition and religious narratives. The precise chronology and details of the sage's penance are not independently established. The five forms should be described according to the temple's own account.",
+   "hooks": [
+    "एक ऋषि की तपस्या से भगवान नरसिंह पाँच अलग-अलग रूपों में क्यों प्रकट हुए?",
+    "क्या एक ही पर्वत पर भगवान के पाँच रूपों का दर्शन हो सकता है?",
+    "हनुमान जी के आशीर्वाद से एक ऋषि ने ऐसी कौन-सी तपस्या की?"
+   ],
+   "scores": {
+    "fresh": 5,
+    "hook": 4,
+    "sources": 4,
+    "visual": 5,
+    "care": 2
+   },
+   "status": "scripted"
+  },
+  {
+   "id": "himachal-pradesh-001",
+   "slug": "hidimba-devi-transformation",
+   "region": "Himachal Pradesh",
+   "title": "हिडिंबा: राक्षसी से देवी बनने की अद्भुत कथा",
+   "kind": "temple",
+   "summary": "In the Mahabharata tradition, Hidimba was a forest-dwelling rakshasi whose brother Hidimb fought Bhima when the Pandavas entered the forest. Bhima defeated Hidimb, and Hidimba eventually married Bhima and became the mother of Ghatotkacha. Local tradition in Manali remembers her as a revered goddess after her penance and association with the region's people. Her ancient temple stands amid the cedar forests of Manali.",
+   "sources": [
+    {
+     "url": "https://www.incredibleindia.gov.in/en/himachal-pradesh/manali/hidimba-temple",
+     "type": "temple",
+     "checked": false
+    },
+    {
+     "url": "https://himachaltourism.gov.in/destination/temples/",
+     "type": "temple",
+     "checked": false
+    }
+   ],
+   "uncertain": "The Mahabharata narrative and the local Manali goddess tradition are related but not identical. Her penance, blessing by Durga and deification are elements of regional tradition. The temple's historical construction is generally dated to the sixteenth century, while the legendary events belong to epic time.",
+   "hooks": [
+    "जिसे कभी राक्षसी कहा गया, वह हिमाचल की पूजनीय देवी कैसे बनी?",
+    "भीम की पत्नी हिडिंबा को मनाली में आज भी देवी क्यों माना जाता है?",
+    "एक वनवासी स्त्री की तपस्या ने उसे देवी का स्थान कैसे दिलाया?"
+   ],
+   "scores": {
+    "fresh": 5,
+    "hook": 5,
+    "sources": 5,
+    "visual": 5,
+    "care": 3
+   },
+   "status": "candidate"
   }
  ]
 }
