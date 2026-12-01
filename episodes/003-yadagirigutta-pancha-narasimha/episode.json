@@ -452,6 +452,14 @@
   "style": "a calm, warm storyteller's voice at a natural pace, with a short pause between paragraphs",
   "date": "2026-12-01"
  },
- "checks": {},
+ "checks": {
+  "sources": "2026-12-01",
+  "proofread": "2026-12-01",
+  "pictures": "2026-12-01",
+  "watched": "2026-12-01",
+  "voiceTerms": "2026-12-01",
+  "records": "2026-12-01",
+  "disclosure": "2026-12-01"
+ },
  "notes": []
 }
