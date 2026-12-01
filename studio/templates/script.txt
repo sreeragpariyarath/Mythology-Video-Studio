@@ -1,0 +1,32 @@
+Write the script for a short Hindi video (60-90 seconds) about this story.
+
+Title: {{TITLE}}
+Region: {{REGION}}
+Summary: {{SUMMARY}}
+Sources: {{SOURCES}}
+Uncertain: {{UNCERTAIN}}
+Possible hooks: {{HOOKS}}
+
+Rules:
+- 11 to 15 narration lines, about 130 to 160 Hindi words in total. Each line is one shot with one idea.
+- Line 1 is a hook question that the story answers. Then the situation, one conflict, a clear payoff that answers the hook, and a calm last line.
+- Simple spoken Hindi in Devanagari. Retell in your own words; never present invented speech as scripture. Mark a folk telling ("कहते हैं", "एक कथा के अनुसार").
+- Respectful to every figure. No channel introduction and no request to like or subscribe.
+- For each line, describe its picture in English: place, time of day, light, who is there and what they do. The pictures will be painted, portrait 9:16. Name people exactly as in the character list. Use the same short "place" id whenever a place repeats.
+- List every character who appears, with a full visual description: human or deity, age, face shape, nose, eyebrows, eyes, skin, build, hair, dress and colours, ornaments with numbers, forehead mark, objects and which hand holds them. Give each person a clearly different face. For deities, follow traditional iconography and say which details are convention.
+- "mustNotAppear" lists features of the other characters that must not be copied onto this one.
+- Also describe a title picture with no people and dark empty space in the upper middle for the title.
+
+Answer with only JSON, no other text, in exactly this shape:
+{
+ "title": "Hindi title",
+ "source": "Short Hindi source line for the title card",
+ "lines": [
+  {"narration": "Hindi line", "picture": "English picture description", "place": "short-place-id", "characters": ["Name"], "highlight": ["one or two Hindi words from this line"]}
+ ],
+ "characters": [
+  {"name": "Name", "description": "English visual description", "mustNotAppear": "comma-separated features"}
+ ],
+ "titlePicture": "English description of the title picture",
+ "choices": ["Things you invented or chose that are not in the sources"]
+}

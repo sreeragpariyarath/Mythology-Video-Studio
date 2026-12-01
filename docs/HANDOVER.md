@@ -4,9 +4,10 @@ Written on 2026-12-01. Sreerag hands the project to his brother Dheeraj, who now
 
 ## Start here
 
-1. Read [AGENTS.md](../AGENTS.md) and [WORKFLOW.md](WORKFLOW.md).
-2. Watch `output/videos/002-pundalik-vitthal.mp4` on this PC.
-3. Open the project folder in your AI tool and paste the [starting prompt](PROMPTS.md#start-a-session-with-an-assistant).
+1. Double-click **Mythology Studio** on the desktop (or `Studio.bat` in the project folder). Keep its black window open while you work.
+2. In the Studio, open **Settings**: add your own Gemini API key (for the voice), and your name and email for GitHub.
+3. Open episode 002 to see a finished example, then **Stories → Start a new video**.
+4. When stuck, open the project folder in your AI tool and paste the [starting prompt](PROMPTS.md#start-a-session-with-an-assistant). For the details, see [WORKFLOW.md](WORKFLOW.md).
 
 ## Switch the accounts
 

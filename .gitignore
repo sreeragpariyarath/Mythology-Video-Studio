@@ -12,3 +12,5 @@ output/videos/*.mp4
 renderer/sample-output.mp4
 .DS_Store
 output/build/
+episodes/*/candidates/
+studio/settings.json

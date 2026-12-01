@@ -9,6 +9,14 @@ This file is for any assistant (Claude, ChatGPT, Antigravity or another). Read i
 - **Owner from 2026-12-01: Dheeraj.** He makes the videos and gives every approval.
 - Sreerag (Dheeraj's brother) set the project up, made episodes 001 and 002, and handed it over.
 
+## The Studio (normal way to work)
+
+Double-click **`Studio.bat`** (or the desktop shortcut "Mythology Studio"). A website opens at http://127.0.0.1:8765 on this PC only. It guides every step with buttons: story ideas, script, character sheets, pictures, voice (Gemini API), draft and final video, publishing checks, backup and GitHub. Prompts are copied from it into a chat; answers and pictures are pasted or dropped back in.
+
+- The Studio keeps each episode's state in `episodes/<id>/episode.json` and writes `edit.json` from it. Edit settings in the Studio, not in `edit.json` or `story.json`.
+- Developer notes: [studio/README.md](studio/README.md). The terminal commands below still work.
+- An assistant helping in a chat can review the pictures Dheeraj sends and explain what to click.
+
 ## Read next
 
 | Need | File |
