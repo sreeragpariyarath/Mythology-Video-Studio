@@ -251,6 +251,35 @@ def list_episodes():
     return found
 
 
+def list_videos():
+    """Every rendered video in output/videos, newest first, with its episode's title and status."""
+    found = []
+    for file in sorted(VIDEOS.glob("*.mp4"), key=lambda p: p.stat().st_mtime, reverse=True):
+        draft = file.stem.endswith("-draft")
+        episode_id = file.stem[:-6] if draft else file.stem
+        title, seconds, checks, cover = episode_id, None, 0, None
+        if ID.match(episode_id) and (EPISODES / episode_id).is_dir():
+            try:
+                episode = load(episode_id)
+                title = episode["title"]
+                checks = sum(1 for k, _ in PUBLISH_CHECKS if episode["checks"].get(k))
+                image = next((s["image"] for s in episode["shots"] if s.get("image")), None)
+                cover = f"/files/{episode_id}/{image}" if image else None
+            except StudioError:
+                pass
+            story_file = EPISODES / episode_id / "story.json"
+            if story_file.exists():
+                seconds = round(sum(s["seconds"] for s in read_json(story_file)["shots"]))
+        stat = file.stat()
+        found.append({
+            "file": file.name, "url": f"/video/{file.name}?t={int(stat.st_mtime)}", "episode": episode_id,
+            "title": title, "draft": draft, "seconds": seconds, "mb": round(stat.st_size / 1e6, 1),
+            "made": datetime.datetime.fromtimestamp(stat.st_mtime).strftime("%d %b %Y, %H:%M"),
+            "checks": checks, "checksTotal": len(PUBLISH_CHECKS), "cover": cover,
+        })
+    return found
+
+
 def import_existing(episode_id):
     """episode.json for an episode made with the terminal tools (episode 002)."""
     path = folder(episode_id)

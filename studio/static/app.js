@@ -211,11 +211,12 @@ const NEXT = {
 
 async function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/');
-  const section = ['stories', 'settings', 'help'].includes(parts[0]) ? parts[0] : 'home';
+  const section = ['stories', 'settings', 'help', 'library'].includes(parts[0]) ? parts[0] : 'home';
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === section));
   try {
     if (parts[0] === 'ep' && parts[1]) return await episodePage(parts[1], parts[2] || null);
     if (parts[0] === 'stories') return await storiesPage();
+    if (parts[0] === 'library') return await libraryPage(parts[1] ? decodeURIComponent(parts[1]) : null);
     if (parts[0] === 'settings') return await settingsPage();
     if (parts[0] === 'help') return helpPage();
     return await homePage();
@@ -684,6 +685,77 @@ function saveTab(ep) {
       h('p', {}, 'One button does everything: saves the script, pictures, voice and settings (not the video) and merges them into the main version.'),
       h('button', { class: 'primary', disabled: saved === 'done', onclick: () => confirm('Upload this episode to GitHub? The repository may be public.') && startJob(`/api/ep/${ep.id}/github-save`) }, '☁️ Save to GitHub'),
       result && result.pr && h('p', {}, 'Pull request: ', h('a', { href: result.pr, target: '_blank' }, result.pr))));
+}
+
+// ------------------------------------------------------------------ video library
+
+let showDrafts = false;
+
+async function libraryPage() {
+  const all = (await api('/api/videos')).videos;
+  const videos = all.filter(v => v.draft === showDrafts);
+  const time = s => (s === null ? '' : clock(s));
+  const latest = showDrafts ? null : videos[0];
+  const finished = all.filter(v => !v.draft);
+  const drafts = all.filter(v => v.draft);
+  const tab = (drafted, label, count) => h('a', { href: '#/library', class: showDrafts === drafted ? 'on' : '',
+    onclick: e => { e.preventDefault(); showDrafts = drafted; route(); } }, `${label} `, h('span', { class: 'count' }, count));
+  const ready = finished.filter(v => v.checks === v.checksTotal).length;
+  app.replaceChildren(...[
+    h('div', { class: 'page-head' },
+      h('div', {}, h('div', { class: 'eyebrow' }, 'Library'), h('h1', {}, 'My videos'),
+        h('p', { class: 'muted' }, `${finished.length} finished · ${ready} ready to publish · goal 30 before the first upload`))),
+    h('div', { class: 'tabs' }, tab(false, 'Finished', finished.length), tab(true, 'Drafts', drafts.length)),
+    showDrafts && videos.length > 0 && h('p', { class: 'muted' }, 'Drafts are half size, made for checking; they look blurry.'),
+    !videos.length && h('div', { class: 'card empty' }, showDrafts ? 'No drafts.' : 'No finished videos yet. Finish a video and it appears here.'),
+    latest && h('div', { class: 'hero', onclick: () => openPlayer(latest) },
+      h('div', { class: 'hero-bg', style: latest.cover ? `background-image:url('${latest.cover}')` : '' }),
+      h('div', { class: 'hero-poster', style: latest.cover ? `background-image:url('${latest.cover}')` : '' }, h('span', { class: 'play' }, '▶')),
+      h('div', { class: 'hero-text' },
+        h('span', { class: 'eyebrow' }, 'Latest video'),
+        h('h2', { class: 'hi' }, latest.title),
+        h('p', { class: 'meta' }, [time(latest.seconds), latest.made, `${latest.mb} MB`].filter(Boolean).join('  ·  ')),
+        videoStatus(latest),
+        h('div', { class: 'row', style: 'margin-top:1rem' },
+          h('button', { class: 'primary', onclick: e => { e.stopPropagation(); openPlayer(latest); } }, '▶  Watch'),
+          h('a', { class: 'button', href: latest.url.split('?')[0], download: latest.file, onclick: e => e.stopPropagation() }, '⬇ Download')))),
+    !showDrafts && videos.length > 1 && h('h2', {}, 'All finished videos'),
+    (showDrafts ? videos.length > 0 : videos.length > 1) && h('div', { class: 'lib' }, videos.map(v => h('button', { class: 'lib-item', onclick: () => openPlayer(v) },
+      h('div', { class: 'lib-thumb', style: v.cover ? `background-image:url('${v.cover}')` : '' },
+        h('span', { class: 'play' }, '▶'), v.seconds !== null && h('span', { class: 'dur' }, time(v.seconds)),
+        v.draft && h('span', { class: 'tag' }, 'Draft')),
+      h('div', { class: 'lib-title hi' }, v.title),
+      h('div', { class: 'lib-meta' }, videoStatus(v), h('span', { class: 'muted small' }, v.made.split(',')[0]))))),
+  ].filter(Boolean));
+}
+
+function videoStatus(v) {
+  if (v.draft) return h('span', { class: 'pill' }, 'Draft · half size');
+  return v.checks === v.checksTotal ? h('span', { class: 'pill ok' }, '● Ready to publish')
+    : h('span', { class: 'pill warn' }, `● ${v.checksTotal - v.checks} checks left`);
+}
+
+function openPlayer(v) {
+  const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const overlay = h('div', { class: 'overlay', onclick: e => { if (e.target === overlay) close(); } },
+    h('div', { class: 'player-modal' },
+      h('video', { controls: true, autoplay: true, playsInline: true, src: v.url }),
+      h('div', { class: 'player-info' },
+        h('button', { class: 'player-close', onclick: close, title: 'Close (Esc)' }, '✕'),
+        h('div', {}, videoStatus(v)),
+        h('h2', { class: 'hi' }, v.title),
+        h('div', { class: 'player-meta' },
+          v.seconds !== null && h('span', {}, clock(v.seconds)), h('span', {}, `${v.mb} MB`), h('span', {}, v.made.split(',')[0])),
+        !v.draft && v.checks < v.checksTotal && h('p', { class: 'muted small' },
+          `${v.checksTotal - v.checks} publishing checks are not ticked yet. Open it in the Studio to finish them.`),
+        h('div', { class: 'player-actions' },
+          h('a', { class: 'button primary', href: v.url.split('?')[0], download: v.file }, '⬇  Download video'),
+          h('button', { onclick: () => openFile(`output/videos/${v.file}`) }, 'Show in folder'),
+          h('a', { class: 'button', href: `#/ep/${v.episode}`, onclick: close }, 'Open in Studio'),
+          h('p', { class: 'player-hint' }, 'Press Esc or click outside to close')))));
+  document.addEventListener('keydown', onKey);
+  document.body.append(overlay);
 }
 
 // ------------------------------------------------------------------ stories

@@ -144,6 +144,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_file(store.inside(ROOT / "output" / "build" / f"frames-{episode_id}", name))
             if route == "/api/episodes":
                 return self.send_json({"episodes": store.list_episodes(), "job": pipeline.running_job()})
+            if route == "/api/videos":
+                return self.send_json({"videos": store.list_videos()})
             if route == "/api/backlog":
                 return self.send_json({"stories": store.backlog()["stories"], "prompt": store.story_ideas_prompt()})
             if route == "/api/settings":
