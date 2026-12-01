@@ -12,9 +12,16 @@ import wave
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 VOICES = ["Enzo", "Gacrux", "Sulafat", "Vindemiatrix", "Charon", "Kore"]
-STYLE = ("A calm, warm Hindi storyteller telling a devotional folk story to a family. Slow, clear, even pace with "
-         "gentle reverence and a little curiosity in the opening question. Pronounce every name carefully. Pause for "
-         "about one second between paragraphs. Without acting or drama.")
+STYLE = "a calm, warm storyteller's voice at a natural pace, with a short pause between paragraphs"
+OLD_STYLES = ("A calm, warm Hindi storyteller",)  # long instructions that the model read aloud
+
+
+def short_style(style):
+    """A short phrase for "Say in ...:". Long instructions get read aloud, so they are replaced."""
+    style = " ".join((style or "").split()).rstrip(".")
+    if not style or style.startswith(OLD_STYLES) or len(style) > 160 or style.count(".") > 1:
+        return STYLE
+    return style
 
 
 class TTSError(Exception):
@@ -25,14 +32,19 @@ def synthesize(text, voice, style, model, key, timeout=300):
     """WAV bytes of the text read aloud."""
     if not key:
         raise TTSError("No Gemini API key yet. Add it on the Settings page.")
-    prompt = f"{style.strip()}\nRead only the following Hindi text, word for word, and nothing else:\n\n{text.strip()}"
+    # Only the words to speak are sent. Every way of adding a reading style (in the text or as a
+    # system instruction) was read aloud by this model, so the style is not sent at all.
     body = {
-        "contents": [{"parts": [{"text": prompt}]}],
+        "contents": [{"parts": [{"text": text.strip()}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
         },
     }
+    return _request(body, model, key, timeout)
+
+
+def _request(body, model, key, timeout):
     request = urllib.request.Request(
         URL.format(model=model), data=json.dumps(body).encode("utf-8"), method="POST",
         headers={"Content-Type": "application/json", "x-goog-api-key": key})

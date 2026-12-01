@@ -14,3 +14,4 @@ renderer/sample-output.mp4
 output/build/
 episodes/*/candidates/
 studio/settings.json
+output/studio.log

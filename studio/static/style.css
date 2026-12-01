@@ -189,6 +189,31 @@ audio { width: 100%; }
 .job .bar div { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); width: 0; transition: width .4s; }
 .job pre { max-height: 8rem; overflow: auto; font-size: .75rem; margin: .3rem 0 0; white-space: pre-wrap; }
 .job.failed { border-left: 5px solid var(--bad); } .job.done { border-left: 5px solid var(--ok); }
+.job { padding: 1rem 1.5rem; }
+.job-head { display: flex; align-items: center; gap: .9rem; }
+.job-title { flex: 1; display: flex; flex-direction: column; }
+.job-title strong { font-size: 1.1rem; }
+.job-icon { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+  font-size: 1.2rem; background: var(--soft); }
+.job.done .job-icon { background: var(--ok); color: #fff; }
+.job.failed .job-icon { background: var(--bad); color: #fff; }
+.spin { width: 1.3rem; height: 1.3rem; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent);
+  animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.job .bar.busy div { width: 35%; animation: slide 1.4s ease-in-out infinite; }
+@keyframes slide { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }
+.job-steps { list-style: none; padding: 0; margin: .6rem 0 .2rem; display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
+.job-steps li { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .92rem; }
+.job-steps li .mark { width: 1.3rem; height: 1.3rem; border-radius: 50%; display: grid; place-items: center; font-size: .75rem;
+  font-weight: 800; border: 2px solid var(--line); }
+.job-steps li.done { color: var(--ink); } .job-steps li.done .mark { background: var(--ok); border-color: var(--ok); color: #fff; }
+.job-steps li.now { color: var(--ink); font-weight: 700; }
+.job-steps li.now .mark { border-color: var(--accent); border-top-color: transparent; animation: spin .9s linear infinite; }
+.job-steps li.bad { color: var(--bad); font-weight: 700; } .job-steps li.bad .mark { background: var(--bad); border-color: var(--bad); color: #fff; }
+.job-msg { margin: .5rem 0; padding: .6rem .8rem; border-radius: 10px; }
+.job-msg.good { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.job-msg.bad { background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.small { font-size: .85rem; margin: .2rem 0; }
 .toast { position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg);
   padding: .7rem 1.1rem; border-radius: 12px; z-index: 10; max-width: 90vw; font-weight: 600; box-shadow: var(--shadow); }
 .toast.bad { background: var(--bad); color: #fff; }

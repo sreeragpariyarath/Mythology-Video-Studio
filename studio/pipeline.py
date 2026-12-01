@@ -3,6 +3,7 @@
 Each task runs in a background thread as a job; the website polls its status.
 The steps call the existing tools in tools/, so the terminal way keeps working.
 """
+import json
 import os
 import re
 import shutil
@@ -15,6 +16,7 @@ import uuid
 from pathlib import Path
 
 import store
+import trim_tail
 import tts
 from store import ROOT, StudioError
 
@@ -71,6 +73,7 @@ def settings():
     data = dict(DEFAULTS)
     if SETTINGS.exists():
         data.update(store.read_json(SETTINGS))
+    data["style"] = tts.short_style(data["style"])
     return data
 
 
@@ -220,10 +223,30 @@ def generate_voice(job, episode_id, voice, style):
     audio = tts.synthesize(text, voice, style, options["ttsModel"], read_env().get("GEMINI_API_KEY", ""))
     retire(path, ["audio/narration.wav", "audio/narration-loud.wav", "audio/words.json"])
     (path / "audio/narration.wav").write_bytes(audio)
-    episode["voice"] = {"source": "Gemini API", "model": options["ttsModel"], "voice": voice, "style": style,
-                        "date": store.today()}
+    episode["voice"] = {"source": "Gemini API", "model": options["ttsModel"], "voice": voice,
+                        "style": tts.short_style(style), "date": store.today()}
     store.save(episode)
+    job.say("Removing noise after the last word")
+    job.log.append(trim_tail.trim(str(path / "audio/narration.wav")))
+    check_language(job, path / "audio/narration.wav")
     timings(job, episode_id)
+
+
+def check_language(job, audio):
+    """Stops if the start of the recording is not Hindi (for example, instructions read aloud in English)."""
+    if not WHISPER_PYTHON.exists():
+        job.log.append("Language check skipped: Whisper is not installed.")
+        return
+    job.say("Checking that the voice speaks Hindi")
+    lines = run(job, [WHISPER_PYTHON, "-I", "-X", "utf8", "studio/check_language.py", audio],
+                "Could not check the voice's language.")
+    found = json.loads(next(l for l in reversed(lines) if l.startswith("{")))
+    job.result = {"heard": found["heard"]}
+    english = re.findall(r"[A-Za-z]{3,}", found["heard"])
+    if found["language"] != "hi" or len(english) >= 3:
+        raise StudioError(f"The voice is not Hindi (heard {found['language']}: “{found['heard'][:120]}”). "
+                          "Press Make the voice again. If it repeats, make the voice by hand in Google AI Studio "
+                          "and drop the file below.")
 
 
 def import_voice(job, episode_id, upload):
@@ -275,6 +298,9 @@ def make_video(job, episode_id, full):
     job.progress = 0
     run(job, [PYTHON, "tools/render.py", path] + ([] if full else ["--draft"]), "The video could not be made.")
     name = f"{episode_id}{'' if full else '-draft'}.mp4"
+    episode = store.load(episode_id)
+    episode.setdefault("rendered", {})["final" if full else "draft"] = store.fingerprint(episode)
+    store.save(episode)
     job.result = {"video": f"/video/{name}?t={int(time.time())}"}
     if not full:
         job.say("Making still frames of every caption")
@@ -333,47 +359,43 @@ def save_to_github(job, episode_id):
         raise StudioError("Not signed in to GitHub on this PC. See the Settings page.")
     if not git_output("config", "user.name") or not git_output("config", "user.email"):
         raise StudioError("Add your name and email for GitHub on the Settings page first.")
-    branch = git("branch", "--show-current")
-    if branch in ("main", "master"):
-        branch = f"episode/{episode_id}"
-        exists = git_output("branch", "--list", branch)
-        job.say(f"Using the branch {branch}")
-        git("switch", branch) if exists else git("switch", "-c", branch)
-    job.say("Saving the episode files")
-    git("add", "--", f"episodes/{episode_id}", "stories/backlog.json")
-    if not git("diff", "--cached", "--name-only"):
-        job.say("Nothing new to save in the episode")
-    else:
+    paths = ["--", f"episodes/{episode_id}", "stories/backlog.json"]
+    if not git("status", "--porcelain", *paths):
+        job.say("Nothing new to save")
+        job.result = {"nothing": True}
+        return
+    # Always start from an up-to-date main, on a new branch, so an old merged branch is never reused.
+    job.say("Using a new branch")
+    if git("branch", "--show-current") != "main":
+        git("switch", "main")
+    run(job, ["git", "pull", "--ff-only", "origin", "main"], "Could not update this PC from GitHub.")
+    branch = f"episode/{episode_id}-{time.strftime('%Y%m%d-%H%M%S')}"
+    git("switch", "-c", branch)
+    try:
+        job.say("Saving the episode files")
+        git("add", *paths)
         title = store.load(episode_id)["title"]
         git("commit", "-m", f"feat(episode): {episode_id} {title}")
-    job.say("Uploading to GitHub")
-    run(job, ["git", "push", "-u", "origin", branch], "Could not upload to GitHub.")
-    url = git_output("ls-remote", "--get-url", "origin")
-    existing = subprocess.run(["gh", "pr", "view", branch, "--json", "url", "--jq", ".url"], cwd=ROOT,
-                              capture_output=True, text=True, creationflags=NO_WINDOW)
-    if existing.returncode == 0 and existing.stdout.strip():
-        pr = existing.stdout.strip()
-    else:
+        job.say("Uploading to GitHub")
+        run(job, ["git", "push", "-u", "origin", branch], "Could not upload to GitHub.")
         job.say("Opening a pull request")
         lines = run(job, ["gh", "pr", "create", "--base", "main", "--head", branch, "--title",
                           f"Episode {episode_id}", "--body", "Made in the Mythology Video Studio."],
                     "Could not open the pull request.")
-        pr = next((l for l in lines if l.startswith("https://")), url)
+        pr = next((l for l in lines if l.startswith("https://")), "")
+        job.say("Merging into the main version")
+        run(job, ["gh", "pr", "merge", branch, "--merge"], "Could not merge the pull request.")
+    finally:
+        git("switch", "main", check=False)
+    job.say("Updating this PC")
+    run(job, ["git", "pull", "--ff-only", "origin", "main"], "Could not update this PC from GitHub.")
+    git("branch", "-d", branch, check=False)
     job.result = {"pr": pr, "branch": branch}
 
 
 def merge_on_github(job, episode_id):
-    branch = git("branch", "--show-current")
-    if branch in ("main", "master"):
-        raise StudioError("Save to GitHub first; there is no open pull request from this branch.")
-    if git("status", "--porcelain", "--", f"episodes/{episode_id}"):
-        raise StudioError("Some episode changes are not saved yet. Press Save to GitHub first.")
-    job.say("Merging the pull request")
-    run(job, ["gh", "pr", "merge", branch, "--merge"], "Could not merge the pull request.")
-    job.say("Updating this PC")
-    git("switch", "main")
-    run(job, ["git", "pull", "--ff-only", "origin", "main"], "Could not update this PC from GitHub.")
-    job.result = {"merged": branch}
+    """Kept for old pages: saving now also merges."""
+    save_to_github(job, episode_id)
 
 
 def open_in_explorer(relative):
