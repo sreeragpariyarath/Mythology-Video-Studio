@@ -2,35 +2,406 @@
  "title": "पुंडलिक और विठ्ठल",
  "source": "श्रीधर का पांडुरंग माहात्म्य (एक परंपरा)",
  "shots": [
-  {"id": "1", "line": 1, "pages": [4, 5], "image": "shots/shot-01-v1.png", "camera": "zoom-in", "focus": [50, 50], "captionY": 1610, "highlight": ["ईंट"], "effects": ["glow"]},
-  {"id": "2", "line": 2, "pages": [6, 6], "image": "shots/shot-02-v1.webp", "camera": "zoom-in", "focus": [45, 70], "captionY": 1640, "highlight": ["पुंडलिक"]},
-  {"id": "3", "line": 3, "pages": [4, 3, 3, 3], "image": "shots/shot-03-v1.webp", "camera": "zoom-in", "focus": [85, 68], "captionY": 1650, "highlight": ["भूल", "गया"]},
-  {"id": "4", "line": 4, "pages": [4, 3, 5], "image": "shots/shot-04-v1.webp", "camera": "zoom-in", "focus": [50, 47], "captionY": 1670, "highlight": ["बदल", "गया"], "effects": ["leaves"]},
-  {"id": "5", "line": 5, "pages": [3, 3, 2], "image": "shots/shot-05-v1.webp", "camera": "still", "focus": [50, 55], "captionY": 1650, "highlight": ["सेवा"], "effects": ["glow"]},
-  {"id": "6", "line": 6, "pages": [3, 4], "image": "shots/shot-06-v1.png", "camera": "zoom-in", "focus": [38, 60], "captionY": 1600, "highlight": ["रुक्मिणी"], "effects": ["leaves"]},
-  {"id": "7", "line": 7, "pages": [5, 4], "image": "shots/shot-07-v1.png", "camera": "zoom-in", "focus": [50, 25], "captionY": 1630, "highlight": ["मना", "लिया"], "effects": ["leaves"]},
-  {"id": "8", "line": 8, "pages": [2, 4], "image": "shots/shot-08-v1.webp", "camera": "zoom-in", "focus": [45, 70], "captionY": 1610, "highlight": ["पुंडलिक", "के", "घर"]},
-  {"id": "9", "line": 9, "pages": [3, 3, 5, 2, 3], "image": "shots/shot-09-v1.png", "camera": "zoom-in", "focus": [60, 60], "captionY": 1600, "highlight": ["ईंट"]},
-  {"id": "10a", "line": 10, "words": [0, 6], "pages": [3, 3], "image": "shots/shot-10a-v1.png", "camera": "zoom-in", "focus": [50, 60], "captionY": 1650, "highlight": ["ईंट"]},
-  {"id": "10b", "line": 10, "words": [6, null], "pages": [4, 3], "image": "shots/shot-10b-v1.png", "camera": "zoom-out", "focus": [30, 70], "captionY": 1640, "highlight": ["इंतज़ार"], "effects": ["fireflies"]},
-  {"id": "11", "line": 11, "pages": [4, 3, 4], "image": "shots/shot-11-v1.webp", "camera": "zoom-in", "focus": [35, 70], "captionY": 1640, "highlight": ["वरदान"], "effects": ["glow", "fireflies"]},
-  {"id": "12", "line": 12, "pages": [2, 4, 2, 3, 2], "image": "shots/shot-12-v1.png", "camera": "zoom-in", "focus": [50, 30], "captionY": 1620, "highlight": ["यहीं", "रहिए"], "effects": ["glow"]},
-  {"id": "13", "line": 13, "pages": [4, 4, 4], "image": "shots/shot-13-v1.png", "camera": "zoom-out", "focus": [50, 45], "captionY": 1630, "highlight": ["विठ्ठल"], "effects": ["glow", "petals"]}
+  {
+   "id": "1",
+   "line": 1,
+   "pages": [
+    4,
+    5
+   ],
+   "image": "shots/shot-01-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    50
+   ],
+   "captionY": 1610,
+   "highlight": [
+    "ईंट"
+   ],
+   "effects": [
+    "glow"
+   ]
+  },
+  {
+   "id": "2",
+   "line": 2,
+   "pages": [
+    6,
+    6
+   ],
+   "image": "shots/shot-02-v1.webp",
+   "camera": "zoom-in",
+   "focus": [
+    45,
+    70
+   ],
+   "captionY": 1640,
+   "highlight": [
+    "पुंडलिक"
+   ]
+  },
+  {
+   "id": "3",
+   "line": 3,
+   "pages": [
+    4,
+    3,
+    3,
+    3
+   ],
+   "image": "shots/shot-03-v1.webp",
+   "camera": "zoom-in",
+   "focus": [
+    85,
+    68
+   ],
+   "captionY": 1650,
+   "highlight": [
+    "भूल",
+    "गया"
+   ]
+  },
+  {
+   "id": "4",
+   "line": 4,
+   "pages": [
+    4,
+    3,
+    5
+   ],
+   "image": "shots/shot-04-v1.webp",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    47
+   ],
+   "captionY": 1670,
+   "highlight": [
+    "बदल",
+    "गया"
+   ],
+   "effects": [
+    "leaves"
+   ]
+  },
+  {
+   "id": "5",
+   "line": 5,
+   "pages": [
+    3,
+    3,
+    2
+   ],
+   "image": "shots/shot-05-v1.webp",
+   "camera": "still",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1650,
+   "highlight": [
+    "सेवा"
+   ],
+   "effects": [
+    "glow"
+   ]
+  },
+  {
+   "id": "6",
+   "line": 6,
+   "pages": [
+    3,
+    4
+   ],
+   "image": "shots/shot-06-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    38,
+    60
+   ],
+   "captionY": 1600,
+   "highlight": [
+    "रुक्मिणी"
+   ],
+   "effects": [
+    "leaves"
+   ]
+  },
+  {
+   "id": "7",
+   "line": 7,
+   "pages": [
+    5,
+    4
+   ],
+   "image": "shots/shot-07-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    25
+   ],
+   "captionY": 1630,
+   "highlight": [
+    "मना",
+    "लिया"
+   ],
+   "effects": [
+    "leaves"
+   ]
+  },
+  {
+   "id": "8",
+   "line": 8,
+   "pages": [
+    2,
+    4
+   ],
+   "image": "shots/shot-08-v1.webp",
+   "camera": "zoom-in",
+   "focus": [
+    45,
+    70
+   ],
+   "captionY": 1610,
+   "highlight": [
+    "पुंडलिक",
+    "के",
+    "घर"
+   ]
+  },
+  {
+   "id": "9",
+   "line": 9,
+   "pages": [
+    3,
+    3,
+    5,
+    2,
+    3
+   ],
+   "image": "shots/shot-09-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    60,
+    60
+   ],
+   "captionY": 1600,
+   "highlight": [
+    "ईंट"
+   ]
+  },
+  {
+   "id": "10a",
+   "line": 10,
+   "words": [
+    0,
+    6
+   ],
+   "pages": [
+    3,
+    3
+   ],
+   "image": "shots/shot-10a-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    60
+   ],
+   "captionY": 1650,
+   "highlight": [
+    "ईंट"
+   ]
+  },
+  {
+   "id": "10b",
+   "line": 10,
+   "words": [
+    6,
+    null
+   ],
+   "pages": [
+    4,
+    3
+   ],
+   "image": "shots/shot-10b-v1.png",
+   "camera": "zoom-out",
+   "focus": [
+    30,
+    70
+   ],
+   "captionY": 1640,
+   "highlight": [
+    "इंतज़ार"
+   ],
+   "effects": [
+    "fireflies"
+   ]
+  },
+  {
+   "id": "11",
+   "line": 11,
+   "pages": [
+    4,
+    3,
+    4
+   ],
+   "image": "shots/shot-11-v1.webp",
+   "camera": "zoom-in",
+   "focus": [
+    35,
+    70
+   ],
+   "captionY": 1640,
+   "highlight": [
+    "वरदान"
+   ],
+   "effects": [
+    "glow",
+    "fireflies"
+   ]
+  },
+  {
+   "id": "12",
+   "line": 12,
+   "pages": [
+    2,
+    4,
+    2,
+    3,
+    2
+   ],
+   "image": "shots/shot-12-v1.png",
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    30
+   ],
+   "captionY": 1620,
+   "highlight": [
+    "यहीं",
+    "रहिए"
+   ],
+   "effects": [
+    "glow"
+   ]
+  },
+  {
+   "id": "13",
+   "line": 13,
+   "pages": [
+    4,
+    4,
+    4
+   ],
+   "image": "shots/shot-13-v1.png",
+   "camera": "zoom-out",
+   "focus": [
+    50,
+    45
+   ],
+   "captionY": 1630,
+   "highlight": [
+    "विठ्ठल"
+   ],
+   "effects": [
+    "glow",
+    "petals"
+   ]
+  }
  ],
- "titleCard": {"id": "14", "seconds": 4, "image": "shots/shot-14-v1.png", "camera": "zoom-in", "focus": [50, 60], "captionY": 760, "effects": ["glow"]},
+ "titleCard": {
+  "id": "14",
+  "seconds": 4,
+  "image": "shots/shot-14-v1.png",
+  "camera": "zoom-in",
+  "focus": [
+   50,
+   60
+  ],
+  "captionY": 760,
+  "effects": [
+   "glow"
+  ]
+ },
  "beds": [
-  {"name": "birds-day", "source": "../001-panchavati-kutiya/audio/sfx/forest-ambience.wav", "offset": 4, "shots": ["2", "4"], "volume": 0.6},
-  {"name": "birds-forest", "source": "../001-panchavati-kutiya/audio/sfx/forest-ambience.wav", "offset": 30, "shots": ["6", "7"], "volume": 0.45},
-  {"name": "crickets-room", "source": "audio/sfx/crickets.wav", "offset": 0, "shots": ["5", "5"], "volume": 0.9},
-  {"name": "crickets-evening", "source": "audio/sfx/crickets.wav", "offset": 3, "shots": ["8", "12"], "volume": 1.0}
+  {
+   "name": "birds-day",
+   "source": "../001-panchavati-kutiya/audio/sfx/forest-ambience.wav",
+   "offset": 4,
+   "shots": [
+    "2",
+    "4"
+   ],
+   "volume": 0.6
+  },
+  {
+   "name": "crickets-room",
+   "source": "audio/sfx/crickets.wav",
+   "offset": 0,
+   "shots": [
+    "5",
+    "5"
+   ],
+   "volume": 0.9
+  },
+  {
+   "name": "birds-forest",
+   "source": "../001-panchavati-kutiya/audio/sfx/forest-ambience.wav",
+   "offset": 30,
+   "shots": [
+    "6",
+    "7"
+   ],
+   "volume": 0.45
+  },
+  {
+   "name": "crickets-evening",
+   "source": "audio/sfx/crickets.wav",
+   "offset": 3,
+   "shots": [
+    "8",
+    "12"
+   ],
+   "volume": 1.0
+  }
  ],
  "sounds": [
-  {"shot": "1", "name": "bell"},
-  {"shot": "8", "name": "anklets", "at": 0.15},
-  {"shot": "9", "name": "whoosh", "word": "फेंकी"},
-  {"shot": "9", "name": "thud", "word": "फेंकी", "at": 0.55},
-  {"shot": "11", "name": "chime", "word": "वरदान"},
-  {"shot": "13", "name": "bell", "volume": 0.9},
-  {"shot": "14", "name": "bell", "volume": 0.8, "at": 0.1}
+  {
+   "shot": "1",
+   "name": "bell"
+  },
+  {
+   "shot": "8",
+   "name": "anklets",
+   "at": 0.15
+  },
+  {
+   "shot": "9",
+   "name": "whoosh",
+   "word": "फेंकी"
+  },
+  {
+   "shot": "9",
+   "name": "thud",
+   "word": "फेंकी",
+   "at": 0.55
+  },
+  {
+   "shot": "11",
+   "name": "chime",
+   "word": "वरदान"
+  },
+  {
+   "shot": "13",
+   "name": "bell",
+   "volume": 0.9
+  },
+  {
+   "shot": "14",
+   "name": "bell",
+   "volume": 0.8,
+   "at": 0.1
+  }
  ]
 }

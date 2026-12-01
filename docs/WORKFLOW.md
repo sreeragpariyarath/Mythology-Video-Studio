@@ -1,5 +1,7 @@
 # How to make a video
 
+> **The easy way:** double-click `Studio.bat` and follow the Studio's steps; it does everything below with buttons. This page explains what happens underneath and is the fallback when the Studio is not available.
+
 The flow that produced episode 002 on 2026-11-30. Example files are in [episodes/002-pundalik-vitthal](../episodes/002-pundalik-vitthal/). Prompts are in [PROMPTS.md](PROMPTS.md).
 
 ## The flow

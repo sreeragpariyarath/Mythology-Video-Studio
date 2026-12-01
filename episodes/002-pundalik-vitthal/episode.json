@@ -1,0 +1,660 @@
+{
+ "id": "002-pundalik-vitthal",
+ "storyId": "maharashtra-001",
+ "title": "पुंडलिक और विठ्ठल",
+ "source": "श्रीधर का पांडुरंग माहात्म्य (एक परंपरा)",
+ "region": "Maharashtra",
+ "created": "before Studio",
+ "script": {
+  "approved": "before Studio",
+  "lines": [
+   {
+    "narration": "पंढरपुर में विठ्ठल एक ईंट पर क्यों खड़े हैं?",
+    "picture": "Vitthal on the brick, seen from the feet up, slow push in",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "ईंट"
+    ]
+   },
+   {
+    "narration": "महाराष्ट्र की एक कथा के अनुसार, पुंडलिक नाम का एक युवक था।",
+    "picture": "Young Pundalik at the door of his house",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "पुंडलिक"
+    ]
+   },
+   {
+    "narration": "वह अपनी पत्नी में इतना मगन था कि बूढ़े माता-पिता को भूल गया।",
+    "picture": "Pundalik and his wife in front; the parents alone behind",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "भूल",
+     "गया"
+    ]
+   },
+   {
+    "narration": "फिर उसकी भेंट ऋषि कुक्कुट से हुई, और उसका मन बदल गया।",
+    "picture": "The sage Kukkuta, Pundalik bowing",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "बदल",
+     "गया"
+    ]
+   },
+   {
+    "narration": "अब पुंडलिक दिन-रात माता-पिता की सेवा करने लगा।",
+    "picture": "Pundalik pressing his father's feet, mother beside them",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "सेवा"
+    ]
+   },
+   {
+    "narration": "उधर रुक्मिणी रूठकर दंडीवन चली आई थीं।",
+    "picture": "Rukmini alone in the forest",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "रुक्मिणी"
+    ]
+   },
+   {
+    "narration": "कृष्ण उन्हें खोजते हुए आए, और उन्हें मना लिया।",
+    "picture": "Krishna and Rukmini in the forest, her face softening",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "मना",
+     "लिया"
+    ]
+   },
+   {
+    "narration": "फिर वे पुंडलिक के घर पहुँचे।",
+    "picture": "Krishna at the doorway, evening light",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "पुंडलिक",
+     "के",
+     "घर"
+    ]
+   },
+   {
+    "narration": "पर पुंडलिक सेवा में लगा था। उसने एक ईंट बाहर फेंकी, कि प्रभु, इस पर रुकिए।",
+    "picture": "Pundalik, still beside his parents, tosses a brick out of the door",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "ईंट"
+    ]
+   },
+   {
+    "narration": "और भगवान ईंट पर खड़े होकर, कमर पर हाथ रखे, इंतज़ार करने लगे।",
+    "picture": "Krishna's feet on the brick, then hands on his waist",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "ईंट",
+     "इंतज़ार"
+    ]
+   },
+   {
+    "narration": "सेवा पूरी हुई, तो प्रसन्न कृष्ण ने वरदान माँगने को कहा।",
+    "picture": "Pundalik with folded hands before him",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "वरदान"
+    ]
+   },
+   {
+    "narration": "पुंडलिक बोला, आप इसी रूप में यहीं रहिए, और भक्तों को आशीर्वाद दीजिए।",
+    "picture": "Close-up of Pundalik looking up",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "यहीं",
+     "रहिए"
+    ]
+   },
+   {
+    "narration": "कहते हैं, तभी से विठ्ठल रखुमाई के साथ पंढरपुर में विराजते हैं।",
+    "picture": "Vitthal and Rakhumai, lamps and gentle glow",
+    "place": "",
+    "characters": [],
+    "highlight": [
+     "विठ्ठल"
+    ]
+   }
+  ],
+  "titlePicture": "Title: पुंडलिक और विठ्ठल. Source: श्रीधर का पांडुरंग माहात्म्य (एक परंपरा)",
+  "choices": []
+ },
+ "characters": [
+  {
+   "slug": "father",
+   "name": "Father",
+   "description": "",
+   "mustNotAppear": "",
+   "sheet": "sheets/father-v1.webp",
+   "approved": "before Studio",
+   "candidate": null
+  },
+  {
+   "slug": "kukkuta",
+   "name": "Kukkuta",
+   "description": "",
+   "mustNotAppear": "",
+   "sheet": "sheets/kukkuta-v1.webp",
+   "approved": "before Studio",
+   "candidate": null
+  },
+  {
+   "slug": "mother",
+   "name": "Mother",
+   "description": "",
+   "mustNotAppear": "",
+   "sheet": "sheets/mother-v1.webp",
+   "approved": "before Studio",
+   "candidate": null
+  },
+  {
+   "slug": "pundalik",
+   "name": "Pundalik",
+   "description": "",
+   "mustNotAppear": "",
+   "sheet": "sheets/pundalik-v1.webp",
+   "approved": "before Studio",
+   "candidate": null
+  },
+  {
+   "slug": "rukmini",
+   "name": "Rukmini",
+   "description": "",
+   "mustNotAppear": "",
+   "sheet": "sheets/rukmini-v1.webp",
+   "approved": "before Studio",
+   "candidate": null
+  },
+  {
+   "slug": "vitthal",
+   "name": "Vitthal",
+   "description": "",
+   "mustNotAppear": "",
+   "sheet": "sheets/vitthal-v1.webp",
+   "approved": "before Studio",
+   "candidate": null
+  },
+  {
+   "slug": "wife",
+   "name": "Wife",
+   "description": "",
+   "mustNotAppear": "",
+   "sheet": "sheets/wife-v1.webp",
+   "approved": "before Studio",
+   "candidate": null
+  }
+ ],
+ "shots": [
+  {
+   "id": "1",
+   "line": 1,
+   "words": null,
+   "pages": [
+    4,
+    5
+   ],
+   "scene": "",
+   "image": "shots/shot-01-v1.png",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    50
+   ],
+   "captionY": 1610,
+   "highlight": [
+    "ईंट"
+   ],
+   "effects": [
+    "glow"
+   ],
+   "ambience": "",
+   "sfx": [
+    {
+     "name": "bell"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "line": 2,
+   "words": null,
+   "pages": [
+    6,
+    6
+   ],
+   "scene": "",
+   "image": "shots/shot-02-v1.webp",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    45,
+    70
+   ],
+   "captionY": 1640,
+   "highlight": [
+    "पुंडलिक"
+   ],
+   "effects": [],
+   "ambience": "day",
+   "sfx": []
+  },
+  {
+   "id": "3",
+   "line": 3,
+   "words": null,
+   "pages": [
+    4,
+    3,
+    3,
+    3
+   ],
+   "scene": "",
+   "image": "shots/shot-03-v1.webp",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    85,
+    68
+   ],
+   "captionY": 1650,
+   "highlight": [
+    "भूल",
+    "गया"
+   ],
+   "effects": [],
+   "ambience": "day",
+   "sfx": []
+  },
+  {
+   "id": "4",
+   "line": 4,
+   "words": null,
+   "pages": [
+    4,
+    3,
+    5
+   ],
+   "scene": "",
+   "image": "shots/shot-04-v1.webp",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    47
+   ],
+   "captionY": 1670,
+   "highlight": [
+    "बदल",
+    "गया"
+   ],
+   "effects": [
+    "leaves"
+   ],
+   "ambience": "day",
+   "sfx": []
+  },
+  {
+   "id": "5",
+   "line": 5,
+   "words": null,
+   "pages": [
+    3,
+    3,
+    2
+   ],
+   "scene": "",
+   "image": "shots/shot-05-v1.webp",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "still",
+   "focus": [
+    50,
+    55
+   ],
+   "captionY": 1650,
+   "highlight": [
+    "सेवा"
+   ],
+   "effects": [
+    "glow"
+   ],
+   "ambience": "night",
+   "sfx": []
+  },
+  {
+   "id": "6",
+   "line": 6,
+   "words": null,
+   "pages": [
+    3,
+    4
+   ],
+   "scene": "",
+   "image": "shots/shot-06-v1.png",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    38,
+    60
+   ],
+   "captionY": 1600,
+   "highlight": [
+    "रुक्मिणी"
+   ],
+   "effects": [
+    "leaves"
+   ],
+   "ambience": "forest",
+   "sfx": []
+  },
+  {
+   "id": "7",
+   "line": 7,
+   "words": null,
+   "pages": [
+    5,
+    4
+   ],
+   "scene": "",
+   "image": "shots/shot-07-v1.png",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    25
+   ],
+   "captionY": 1630,
+   "highlight": [
+    "मना",
+    "लिया"
+   ],
+   "effects": [
+    "leaves"
+   ],
+   "ambience": "forest",
+   "sfx": []
+  },
+  {
+   "id": "8",
+   "line": 8,
+   "words": null,
+   "pages": [
+    2,
+    4
+   ],
+   "scene": "",
+   "image": "shots/shot-08-v1.webp",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    45,
+    70
+   ],
+   "captionY": 1610,
+   "highlight": [
+    "पुंडलिक",
+    "के",
+    "घर"
+   ],
+   "effects": [],
+   "ambience": "evening",
+   "sfx": [
+    {
+     "name": "anklets",
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "line": 9,
+   "words": null,
+   "pages": [
+    3,
+    3,
+    5,
+    2,
+    3
+   ],
+   "scene": "",
+   "image": "shots/shot-09-v1.png",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    60,
+    60
+   ],
+   "captionY": 1600,
+   "highlight": [
+    "ईंट"
+   ],
+   "effects": [],
+   "ambience": "evening",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "word": "फेंकी"
+    },
+    {
+     "name": "thud",
+     "word": "फेंकी",
+     "at": 0.55
+    }
+   ]
+  },
+  {
+   "id": "10a",
+   "line": 10,
+   "words": [
+    0,
+    6
+   ],
+   "pages": [
+    3,
+    3
+   ],
+   "scene": "",
+   "image": "shots/shot-10a-v1.png",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    60
+   ],
+   "captionY": 1650,
+   "highlight": [
+    "ईंट"
+   ],
+   "effects": [],
+   "ambience": "evening",
+   "sfx": []
+  },
+  {
+   "id": "10b",
+   "line": 10,
+   "words": [
+    6,
+    null
+   ],
+   "pages": [
+    4,
+    3
+   ],
+   "scene": "",
+   "image": "shots/shot-10b-v1.png",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-out",
+   "focus": [
+    30,
+    70
+   ],
+   "captionY": 1640,
+   "highlight": [
+    "इंतज़ार"
+   ],
+   "effects": [
+    "fireflies"
+   ],
+   "ambience": "evening",
+   "sfx": []
+  },
+  {
+   "id": "11",
+   "line": 11,
+   "words": null,
+   "pages": [
+    4,
+    3,
+    4
+   ],
+   "scene": "",
+   "image": "shots/shot-11-v1.webp",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    35,
+    70
+   ],
+   "captionY": 1640,
+   "highlight": [
+    "वरदान"
+   ],
+   "effects": [
+    "glow",
+    "fireflies"
+   ],
+   "ambience": "evening",
+   "sfx": [
+    {
+     "name": "chime",
+     "word": "वरदान"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "line": 12,
+   "words": null,
+   "pages": [
+    2,
+    4,
+    2,
+    3,
+    2
+   ],
+   "scene": "",
+   "image": "shots/shot-12-v1.png",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-in",
+   "focus": [
+    50,
+    30
+   ],
+   "captionY": 1620,
+   "highlight": [
+    "यहीं",
+    "रहिए"
+   ],
+   "effects": [
+    "glow"
+   ],
+   "ambience": "evening",
+   "sfx": []
+  },
+  {
+   "id": "13",
+   "line": 13,
+   "words": null,
+   "pages": [
+    4,
+    4,
+    4
+   ],
+   "scene": "",
+   "image": "shots/shot-13-v1.png",
+   "approved": "before Studio",
+   "candidate": null,
+   "camera": "zoom-out",
+   "focus": [
+    50,
+    45
+   ],
+   "captionY": 1630,
+   "highlight": [
+    "विठ्ठल"
+   ],
+   "effects": [
+    "glow",
+    "petals"
+   ],
+   "ambience": "",
+   "sfx": [
+    {
+     "name": "bell",
+     "volume": 0.9
+    }
+   ]
+  }
+ ],
+ "titleCard": {
+  "id": "14",
+  "seconds": 4,
+  "scene": "",
+  "image": "shots/shot-14-v1.png",
+  "approved": "before Studio",
+  "candidate": null,
+  "camera": "zoom-in",
+  "focus": [
+   50,
+   60
+  ],
+  "captionY": 760,
+  "effects": [
+   "glow"
+  ],
+  "sfx": [
+   {
+    "name": "bell",
+    "volume": 0.8,
+    "at": 0.1
+   }
+  ]
+ },
+ "voice": {
+  "source": "made by hand in Google AI Studio"
+ },
+ "checks": {},
+ "notes": [
+  "Imported from the terminal-made files on 2026-12-01"
+ ]
+}

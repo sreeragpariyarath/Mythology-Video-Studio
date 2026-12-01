@@ -1,0 +1,8 @@
+Create one picture, portrait 9:16. A single scene, not a reference sheet: no collage, panels, repeated figures or colour swatches.
+Attached character sheets show the people. Keep each person's face, skin colour, hair, forehead mark, dress and ornaments exactly as on their own sheet. Do not mix features between people. If a scene picture is also attached, use it only for the place and its colours, not for people or poses.
+Style: semi-realistic painted 2D illustration, visible brush texture, crisp planes of light and shadow, warm orange rim light, minimal outlines. Paint every person, young or old, with the same brush style, not photographic.
+{{COMPOSITION}}
+Natural hands with five fingers. Dignified and respectful. No text, labels, watermark or border.
+
+Scene: {{SCENE}}
+{{EXTRA}}

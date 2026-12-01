@@ -1,0 +1,7 @@
+Create a character reference sheet, landscape 3:2.
+The attached image is only a reference for painting style, lighting and layout. Draw the new person described below; do not copy the attached person's face, skin, dress or ornaments.
+Style: semi-realistic painted 2D illustration, visible brush texture, crisp planes of light and shadow, warm orange rim light, deep charcoal-violet background, minimal outlines.
+Layout: a large head-and-shoulders close-up, then full body front, three-quarter, side and back. Identical face, dress and colours in every view. Dignified and respectful. No text, labels or watermark.
+
+Character: {{CHARACTER}} A new face, clearly different from any person drawn before.
+Must not appear: {{MUSTNOT}}

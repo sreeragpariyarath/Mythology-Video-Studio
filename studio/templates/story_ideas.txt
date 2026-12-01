@@ -1,0 +1,25 @@
+You are helping me find stories for short Hindi videos (60-90 seconds) from the traditions of India: devotion, folk tales, temple and place legends, wisdom, nature and heroic stories.
+
+Suggest 10 stories, spread across different states and kinds. Rules:
+- Each needs at least one source a person can open: a URL to a book, scholar, temple or news page. Wikipedia is acceptable as a starting point. Never invent a source or URL.
+- Do not repeat these stories, which I already have: {{EXISTING}}
+- It must be possible to tell the story respectfully.
+- Say what is uncertain, or told differently in other versions.
+- Never claim a story is "untold" or "unknown".
+- Prefer stories with a question that hooks, one clear conflict, few characters and few places.
+
+Answer with only a JSON array, no other text, in exactly this shape:
+[
+ {
+  "slug": "short-english-name-with-hyphens",
+  "region": "State or region",
+  "title": "Hindi title in Devanagari",
+  "kind": "devotion | folk | temple | wisdom | nature | heroic",
+  "summary": "Two or three sentences in English",
+  "sources": [{"url": "https://...", "type": "book | scholar | temple | news | blog"}],
+  "uncertain": "What differs between versions or is not verified",
+  "hooks": ["Hindi hook 1", "Hindi hook 2", "Hindi hook 3"],
+  "scores": {"fresh": 3, "hook": 3, "sources": 3, "visual": 3, "care": 3}
+ }
+]
+Scores run from 1 to 5. "care" is how sensitive the story is (5 = very sensitive).
