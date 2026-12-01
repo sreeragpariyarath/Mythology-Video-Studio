@@ -1,5 +1,7 @@
 # AI Video Factory
 
+> **This repository is now Mythology Video Studio. Start with [AGENTS.md](AGENTS.md); new owners also read [docs/HANDOVER.md](docs/HANDOVER.md).** Everything below describes the older informative-video project and is not in use.
+
 AI Video Factory creates typed, inspectable artifacts for a short-form explainer video and can render a silent MP4 from the scene plan.
 
 ## Component flow
