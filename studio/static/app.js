@@ -162,6 +162,8 @@ const NEXT = {
 
 async function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/');
+  const section = ['stories', 'settings', 'help'].includes(parts[0]) ? parts[0] : 'home';
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === section));
   try {
     if (parts[0] === 'ep' && parts[1]) return await episodePage(parts[1], parts[2] || null);
     if (parts[0] === 'stories') return await storiesPage();
@@ -178,18 +180,135 @@ window.addEventListener('hashchange', route);
 async function homePage() {
   const data = await api('/api/episodes');
   if (data.job && !watching) watch(data.job);
+  const stories = await api('/api/backlog').then(d => d.stories).catch(() => []);
+  const eps = data.episodes.filter(e => !e.legacy);
+  const stageKeys = TABS.filter(t => t[2]).map(t => t[2]);
+  const pct = ep => Math.round(100 * stageKeys.filter(k => ep.stages[k] === 'done').length / stageKeys.length);
+  const finished = eps.filter(e => e.stages.final === 'done').length;
+  const goal = 30;
+  const stat = (label, value, meter) => h('div', { class: 'stat' }, h('div', { class: 'label' }, label),
+    h('div', { class: 'value' }, value), meter !== undefined && h('div', { class: 'meter' }, h('div', { style: `width:${meter}%` })));
   app.replaceChildren(
-    h('div', { class: 'row spread' }, h('h1', {}, 'Your videos'),
-      h('a', { class: 'button primary', href: '#/stories' }, '+ Start a new video')),
-    h('p', { class: 'muted' }, 'Open a video to continue. Each one goes through 7 steps; a green dot means done.'),
-    h('div', { class: 'grid' }, data.episodes.slice().reverse().map(ep => ep.legacy
-      ? h('div', { class: 'card' }, h('h3', {}, ep.id), h('p', { class: 'muted' }, 'Older test, made before the Studio.'))
-      : h('a', { class: 'card', href: `#/ep/${ep.id}`, style: 'text-decoration:none;color:inherit' },
-        h('h3', { class: 'hi' }, ep.title), h('p', { class: 'muted' }, ep.id),
-        h('div', { class: 'steps' }, TABS.filter(t => t[2]).map(t => h('span', {}, dot(ep.stages[t[2]]), t[1].slice(3))))))));
+    h('div', { class: 'page-head' },
+      h('div', {}, h('div', { class: 'eyebrow' }, 'Dashboard'), h('h1', {}, 'Your videos'),
+        h('p', { class: 'muted' }, 'Pick up where you left off, or start a new story.')),
+      h('a', { class: 'button primary', href: '#/stories' }, '+ New video')),
+    h('div', { class: 'stats' },
+      stat('Finished videos', finished),
+      stat('In progress', eps.length - finished),
+      stat('Story ideas waiting', stories.filter(s => s.status === 'candidate').length),
+      stat(`Goal before first upload`, `${finished} / ${goal}`, Math.min(100, Math.round(100 * finished / goal)))),
+    h('h2', {}, 'Videos'),
+    eps.length ? h('div', { class: 'grid' }, eps.slice().reverse().map(ep => h('a', { class: 'card ep-card', href: `#/ep/${ep.id}`, style: 'text-decoration:none;color:inherit' },
+      h('div', { class: 'thumb', style: ep.cover ? `background-image:url('${ep.cover}')` : '' }),
+      h('div', { class: 'row spread' }, h('span', { class: 'badge' + (pct(ep) === 100 ? ' ok' : '') }, pct(ep) === 100 ? 'Finished' : 'In progress'),
+        h('span', { class: 'pct' }, pct(ep) + '%')),
+      h('h3', { class: 'hi' }, ep.title),
+      h('div', { class: 'mini' }, h('div', { style: `width:${pct(ep)}%` })),
+      h('div', { class: 'steps' }, TABS.filter(t => t[2]).map(t => h('span', {}, dot(ep.stages[t[2]]), t[1].slice(3)))))))
+      : h('div', { class: 'card empty' }, 'No videos yet. ', h('a', { href: '#/stories' }, 'Start your first one')),
+    data.episodes.some(e => e.legacy) && h('p', { class: 'muted', style: 'margin-top:1.5rem' },
+      'Older tests made before the Studio: ' + data.episodes.filter(e => e.legacy).map(e => e.id).join(', ')));
+}
+
+// ------------------------------------------------------------------ wizard (one task at a time)
+
+let inWizard = false;
+
+function tasks(ep) {
+  const list = [{ key: 'script', title: 'Write the script', done: !!ep.script.approved }];
+  if (!ep.script.approved) return list.concat([{ key: 'locked', title: 'Pictures, voice and video', done: false }]);
+  ep.characters.forEach((c, i) => list.push({ key: 'character', item: c,
+    title: `Character ${i + 1} of ${ep.characters.length}: ${c.name}`, done: !!c.sheet }));
+  ep.shots.forEach((s, i) => list.push({ key: 'shot', item: s,
+    title: `Picture ${i + 1} of ${ep.shots.length + 1}`, done: !!s.image }));
+  if (ep.titleCard) list.push({ key: 'title', item: ep.titleCard, title: `Picture ${ep.shots.length + 1} of ${ep.shots.length + 1}: title`, done: !!ep.titleCard.image });
+  list.push({ key: 'voice', title: 'Make the voice', done: ep.stages.voice === 'done' });
+  list.push({ key: 'draft', title: 'Make and watch the draft video', done: ep.files.draft });
+  list.push({ key: 'final', title: 'Final video and checks', done: ep.files.final && ep.stages.checks === 'done' });
+  list.push({ key: 'save', title: 'Save and back up', done: false });
+  return list;
+}
+
+function bigStep(n, title, ...body) {
+  return h('div', { class: 'bigstep' }, h('div', { class: 'num' }, n), h('div', { class: 'body' }, h('h3', {}, title), ...body));
+}
+
+function pictureTask(ep, kind, item, attach, promptText, checks, sheet) {
+  if (item.candidate) return candidateBlock(ep, kind, kind === 'sheet' ? item.slug : item.id, item.candidate, checks, sheet);
+  const steps = [
+    bigStep(1, 'Open a new chat in ChatGPT', h('a', { class: 'button', href: 'https://chatgpt.com/', target: '_blank', rel: 'noopener' }, 'Open ChatGPT')),
+    bigStep(2, attach.length ? `Attach ${attach.length === 1 ? 'this picture' : `these ${attach.length} pictures`}` : 'Nothing to attach',
+      sheet && h('p', { class: 'muted' }, 'Only for the painting style. ChatGPT will draw a new person.'),
+      h('div', { class: 'pics' }, attach.map(f => h('div', {}, picture('/repo/' + f, { sheet: true }),
+        h('button', { onclick: () => openFile(f) }, 'Show in folder'))))),
+    bigStep(3, 'Copy the prompt and paste it in the chat',
+      h('button', { class: 'primary', onclick: () => copy(promptText) }, '📋 Copy prompt'),
+      h('details', {}, h('summary', {}, 'See the prompt'), h('textarea', { class: 'prompt', readOnly: true, rows: 8 }, promptText))),
+    bigStep(4, 'Save ChatGPT\'s picture and drop it here',
+      dropZone('Drag the picture here, or click to choose it', 'image/*', f => upload(ep, kind, kind === 'sheet' ? item.slug : item.id, f)))];
+  const approved = item.image || item.sheet;
+  if (!approved) return h('div', {}, steps);
+  return h('div', {},
+    h('p', { class: 'ok' }, '✅ Done. Press "Next step".'),
+    picture(fileUrl(ep, approved), { guide: !sheet, sheet }),
+    h('details', {}, h('summary', {}, 'Remake it'), steps));
+}
+
+function taskBody(ep, task) {
+  switch (task.key) {
+    case 'script': return scriptTab(ep);
+    case 'locked': return h('div', { class: 'card' }, 'Approve the script first.');
+    case 'character': return h('div', {}, task.item.description && h('details', {}, h('summary', {}, 'How this person looks'),
+      h('p', { class: 'muted' }, task.item.description)),
+      pictureTask(ep, 'sheet', task.item, ep.styleReference ? [ep.styleReference] : [], task.item.prompt, SHEET_CHECKS, true));
+    case 'shot': case 'title': return h('div', {},
+      task.key === 'shot' && h('p', { class: 'hi', style: 'font-size:1.2rem' }, task.item.narration),
+      pictureTask(ep, task.key, task.item, task.item.attach, task.item.prompt, SHOT_CHECKS, false));
+    case 'voice': return voiceTab(ep);
+    case 'draft': return h('div', {},
+      bigStep(1, 'Make the draft video', h('button', { class: 'primary', onclick: () => startJob(`/api/ep/${ep.id}/draft`) }, '🎬 Make the draft video'),
+        h('p', { class: 'muted' }, 'Takes 1–2 minutes. It is half size, so it looks blurry.')),
+      ep.files.draft && bigStep(2, 'Watch it', h('video', { controls: true, src: `/video/${ep.id}-draft.mp4?t=${Date.now()}` })),
+      ep.files.draft && bigStep(3, 'Something to change?', h('p', { class: 'muted' }, 'Camera, captions, gold words and sounds can be changed shot by shot.'),
+        h('a', { class: 'button', href: `#/ep/${ep.id}/video` }, 'Open video settings')));
+    case 'final': return finalTab(ep);
+    default: return saveTab(ep);
+  }
+}
+
+async function wizardPage(id, index) {
+  inWizard = true;
+  const ep = await api('/api/ep/' + id);
+  const list = tasks(ep);
+  let n = Number.isInteger(index) ? index : list.findIndex(t => !t.done);
+  if (n < 0 || n >= list.length) n = list.length - 1;
+  const task = list[n];
+  const done = list.filter(t => t.done).length;
+  const go = i => { location.hash = `#/ep/${id}/do/${i}`; };
+  app.replaceChildren(
+    h('div', { class: 'row spread' }, h('a', { href: '#/' }, '← All videos'),
+      h('a', { href: `#/ep/${id}/script` }, 'Show all details')),
+    h('h1', { class: 'hi' }, ep.title || ep.id),
+    h('div', { class: 'progress' }, h('div', { style: `width:${Math.round(100 * done / list.length)}%` })),
+    h('p', { class: 'muted' }, `${done} of ${list.length} steps done`),
+    h('div', { class: 'card task' },
+      h('div', { class: 'row spread' }, h('span', { class: 'badge' }, `Step ${n + 1} of ${list.length}`),
+        task.done && h('span', { class: 'badge ok' }, 'Done')),
+      h('h2', { style: 'margin-top:.4rem' }, task.title),
+      taskBody(ep, task)),
+    h('div', { class: 'row spread' },
+      h('button', { disabled: n === 0, onclick: () => go(n - 1) }, '← Back'),
+      h('button', { class: task.done ? 'primary' : '', disabled: n === list.length - 1, onclick: () => go(n + 1) },
+        task.done ? 'Next step →' : 'Skip for now →')),
+    h('details', { class: 'card' }, h('summary', {}, 'All steps'),
+      h('ol', {}, list.map((t, i) => h('li', {}, dot(t.done ? 'done' : ''),
+        h('a', { href: `#/ep/${id}/do/${i}`, style: i === n ? 'font-weight:700' : '' }, t.title))))));
 }
 
 async function episodePage(id, tab) {
+  if (!tab || tab === 'do') return wizardPage(id, tab === 'do' ? Number(location.hash.split('/do/')[1]) : null);
+  inWizard = false;
   const ep = await api('/api/ep/' + id);
   const firstOpen = TABS.find(t => t[2] && ep.stages[t[2]] !== 'done');
   tab = tab || (firstOpen ? firstOpen[0] : 'save');
@@ -197,8 +316,9 @@ async function episodePage(id, tab) {
   const pages = { script: scriptTab, characters: charactersTab, pictures: picturesTab, voice: voiceTab,
     video: videoTab, final: finalTab, save: saveTab };
   app.replaceChildren(
-    h('a', { href: '#/' }, '← All videos'),
-    h('h1', { class: 'hi' }, ep.title || ep.id), h('p', { class: 'muted' }, ep.id),
+    h('div', { class: 'row spread' }, h('a', { href: '#/' }, '← All videos'),
+      h('a', { class: 'button primary', href: `#/ep/${id}` }, 'Back to step-by-step')),
+    h('h1', { class: 'hi' }, ep.title || ep.id), h('p', { class: 'muted' }, ep.id + ' · all details'),
     h('div', { class: 'card next' }, nextStage ? ['Next: ', h('strong', {}, NEXT[nextStage])] : '🎉 Everything is done. Save to GitHub and back up the video.'),
     h('div', { class: 'tabs' }, TABS.map(([key, label, stage]) => h('a', {
       href: `#/ep/${id}/${key}`, class: key === tab ? 'on' : '' }, stage ? dot(ep.stages[stage]) : '', label))),
@@ -238,7 +358,7 @@ function scriptTab(ep) {
       !ep.script.approved && h('div', { class: 'row', style: 'margin-top:.8rem' },
         h('span', {}, 'Read every line. Is it correct, respectful and good Hindi?'),
         h('button', { class: 'primary', onclick: async () => {
-          if (await act(() => api(`/api/ep/${ep.id}/approve-script`, {}), 'Script approved.')) location.hash = `#/ep/${ep.id}/characters`;
+          if (await act(() => api(`/api/ep/${ep.id}/approve-script`, {}), 'Script approved.')) location.hash = inWizard ? `#/ep/${ep.id}/do/1` : `#/ep/${ep.id}/characters`;
         } }, '✅ Approve the script'))));
 }
 
@@ -272,7 +392,10 @@ function candidateBlock(ep, kind, target, candidate, checks, sheet) {
   if (!candidate) return null;
   const boxes = checks.map(c => h('input', { type: 'checkbox' }));
   const approve = h('button', { class: 'primary', disabled: true, onclick: async () => {
-    if (await act(() => api(`/api/ep/${ep.id}/approve`, { kind, target }), 'Saved as approved.')) route();
+    if (await act(() => api(`/api/ep/${ep.id}/approve`, { kind, target }), 'Saved. On to the next step.')) {
+      if (inWizard) location.hash = `#/ep/${ep.id}`;
+      if (!inWizard || location.hash === `#/ep/${ep.id}`) route();
+    }
   } }, '✅ Approve and save');
   boxes.forEach(b => b.addEventListener('change', () => { approve.disabled = !boxes.every(x => x.checked); }));
   return h('div', { class: 'card' },
@@ -297,14 +420,21 @@ function charactersTab(ep) {
   if (!ep.script.approved) return h('div', { class: 'card' }, 'Approve the script first.');
   if (!ep.characters.length) return h('div', { class: 'card' }, 'This script has no characters. Go to Pictures.');
   return h('div', {},
-    h('p', { class: 'muted' }, 'One sheet per character. Start a NEW chat for each, attach one style reference, and paste the prompt.'),
+    h('p', { class: 'muted' }, 'One sheet per character. Start a NEW chat in ChatGPT for each, attach the style reference shown, and paste the prompt.'),
     ep.characters.map(c => h('div', { class: 'card' },
       h('div', { class: 'row spread' }, h('h3', {}, dot(c.sheet ? 'done' : (c.candidate ? 'partial' : '')), c.name),
         c.sheet && h('span', { class: 'badge ok' }, 'Approved ' + c.approved)),
       c.sheet && h('div', { class: 'pics' }, picture(fileUrl(ep, c.sheet), { sheet: true, label: 'approved' })),
       h('details', { open: !c.sheet }, h('summary', {}, c.sheet ? 'Remake this sheet' : 'Make this sheet'),
-        h('p', {}, h('strong', {}, '1. Attach ONE of these as a style reference'), ' (pick a different gender if you can):'),
-        fileList(ep.styleReferences),
+        h('p', {}, h('strong', {}, '1. Attach this picture as a style reference')),
+        h('p', { class: 'muted' }, 'It is only there so the new sheet has the same painting style and layout. ' +
+          'It may be a character from another video; the prompt tells ChatGPT to draw a new person and not copy this one.'),
+        ep.styleReference && h('div', { class: 'row' },
+          picture('/repo/' + ep.styleReference, { sheet: true, label: 'style only' }),
+          h('button', { onclick: () => openFile(ep.styleReference) }, 'Show in folder')),
+        h('details', {}, h('summary', {}, 'Use a different style reference'),
+          h('p', { class: 'muted' }, 'If the new sheet copies the face or dress of the reference, try one of a different gender.'),
+          fileList(ep.styleReferences)),
         h('p', {}, h('strong', {}, '2. Paste this prompt')), copyBlock(c.prompt),
         h('p', {}, h('strong', {}, '3. Drop the result here')),
         dropZone('Drag the picture here, or click to choose it', 'image/*', f => upload(ep, 'sheet', c.slug, f))),
@@ -515,7 +645,7 @@ async function storiesPage() {
       } }, 'Add these stories')),
     h('h2', {}, `Your list (${data.stories.length})`),
     h('p', { class: 'muted' }, 'Before starting a story, open its sources and tick the ones you checked.'),
-    data.stories.slice().reverse().map(s => {
+    ...data.stories.slice().reverse().map(s => {
       const slug = h('input', { value: s.slug || '', placeholder: 'short-english-name' });
       return h('div', { class: 'card' },
         h('div', { class: 'row spread' }, h('h3', { class: 'hi' }, s.title), h('span', { class: 'badge' }, status[s.status] || s.status)),

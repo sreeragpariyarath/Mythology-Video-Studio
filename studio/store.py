@@ -4,6 +4,7 @@ Everything an episode needs is kept in episodes/<id>/episode.json. The existing
 tools read edit.json, narration.txt and words.json, which are written from it.
 """
 import datetime
+import html
 import json
 import os
 import re
@@ -89,18 +90,31 @@ def paragraphs(text):
     return [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
 
 
+def clean_pasted(text):
+    """Undoes what copying a chat answer as formatted text can add: HTML entities such as &#x20;,
+    a backslash at the end of each line, and Markdown escapes such as https\\:// or www\\."""
+    text = html.unescape(text).replace(" ", " ")
+    text = re.sub(r"\\[ \t]*\r?\n", "\n", text)
+    return re.sub(r'\\([^"\\/bfnrtu])', r"\1", text)
+
+
 def parse_pasted(text):
     """JSON from a chat answer, which may be wrapped in a code block or other text."""
     text = (text or "").strip()
-    starts = [i for i in (text.find("{"), text.find("[")) if i >= 0]
-    if not starts:
+    error = None
+    for attempt in (text, clean_pasted(text)):
+        starts = [i for i in (attempt.find("{"), attempt.find("[")) if i >= 0]
+        if not starts:
+            continue
+        try:
+            value, _ = json.JSONDecoder().raw_decode(attempt[min(starts):])
+            return value
+        except json.JSONDecodeError as problem:
+            error = problem
+    if error is None:
         raise StudioError("No JSON found. Paste the whole answer from the chat.")
-    try:
-        value, _ = json.JSONDecoder().raw_decode(text[min(starts):])
-    except json.JSONDecodeError as error:
-        raise StudioError(f"The pasted answer is not complete JSON ({error.msg}, character {error.pos}). "
-                          "Ask the chat to answer again with only the JSON.") from error
-    return value
+    raise StudioError(f"The pasted answer is not complete JSON ({error.msg}, character {error.pos}). "
+                      "In ChatGPT, use the Copy button at the top of the code block, then paste again.")
 
 
 def template(name, **values):
@@ -230,7 +244,9 @@ def list_episodes():
         except StudioError:
             found.append({"id": path.name, "title": path.name, "legacy": True})
             continue
-        found.append({"id": path.name, "title": episode["title"], "stages": stages(episode)})
+        cover = next((s["image"] for s in episode["shots"] if s.get("image")), None)
+        found.append({"id": path.name, "title": episode["title"], "stages": stages(episode),
+                      "cover": f"/files/{path.name}/{cover}" if cover else None})
     return found
 
 
@@ -590,6 +606,12 @@ def with_prompts(episode):
     for c in view["characters"]:
         c["prompt"] = sheet_prompt(c)
     view["styleReferences"] = style_references(episode)
+    own = [f"episodes/{episode['id']}/{c['sheet']}" for c in episode["characters"] if c.get("sheet")]
+    rama = "docs/characters/sheets/rama-v1.jpg"  # the project's main style reference
+    main = [rama] if (ROOT / rama).exists() else []
+    view["styleReference"] = (own or main or view["styleReferences"] or [None])[0]
+    if main and rama not in view["styleReferences"]:
+        view["styleReferences"].insert(0, rama)
     for raw, shot in zip(episode["shots"], view["shots"]):
         shot["prompt"] = shot_prompt(episode, raw)
         shot["attach"] = shot_attachments(episode, raw)
