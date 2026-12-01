@@ -7,17 +7,22 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="top">
-    <a href="#/" class="brand">🪔 Mythology Studio</a>
-    <nav>
-      <a href="#/">Episodes</a>
-      <a href="#/stories">Stories</a>
-      <a href="#/help">Help</a>
-      <a href="#/settings">Settings</a>
-    </nav>
-  </header>
-  <div id="job" class="job" hidden></div>
-  <main id="app"><p class="muted">Loading…</p></main>
+  <div class="shell">
+    <aside class="side">
+      <a href="#/" class="brand"><span class="logo">🪔</span><span>Mythology<br><small>Studio</small></span></a>
+      <nav id="nav">
+        <a href="#/" data-nav="home"><span class="ico">▦</span>Dashboard</a>
+        <a href="#/stories" data-nav="stories"><span class="ico">✦</span>Stories</a>
+        <a href="#/help" data-nav="help"><span class="ico">?</span>Help</a>
+        <a href="#/settings" data-nav="settings"><span class="ico">⚙</span>Settings</a>
+      </nav>
+      <div class="side-foot">Runs on this PC only<br>127.0.0.1:8765</div>
+    </aside>
+    <div class="main-wrap">
+      <div id="job" class="job" hidden></div>
+      <main id="app"><p class="muted">Loading…</p></main>
+    </div>
+  </div>
   <div id="toast" class="toast" hidden></div>
   <script src="/static/app.js"></script>
 </body>

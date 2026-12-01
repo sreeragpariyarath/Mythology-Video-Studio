@@ -118,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_file(store.inside(store.folder(episode_id), rel))
             if route.startswith("/repo/"):
                 rel = route[len("/repo/"):]
-                if not rel.startswith("episodes/"):
+                if not (rel.startswith("episodes/") or rel.startswith("docs/characters/sheets/")):
                     raise StudioError("Not allowed.")
                 return self.send_file(store.inside(ROOT, rel))
             if route.startswith("/video/"):
