@@ -4,6 +4,8 @@ Restarted on 2026-11-29. Status: **approved by the owner on 2026-11-29.** The op
 
 The owner replaced the code-drawn characters with painted images from an image tool, moved by code. The old system is in git at commit `100cc59`.
 
+Handed over to Dheeraj on 2026-12-01. The working steps are in [WORKFLOW.md](WORKFLOW.md); episode 002 was the first finished painted video.
+
 ## Goal
 
 - Hindi vertical videos (60-90 s): one story each, from the regions and traditions of India. 100 stories.
@@ -34,7 +36,8 @@ Voice and image APIs come later, and only if the manual steps are the bottleneck
 | Renderer driven by `story.json` | Built: `renderer/src/mythology/` |
 | Render command `python tools/render.py <episode>` | Built |
 | Captions, petals, leaves, fireflies, glow, camera moves, blink | Built. Eye areas are entered by hand |
-| Story backlog `stories/backlog.json` and [rules](../stories/README.md) | Empty backlog |
+| Story backlog `stories/backlog.json` and [rules](../stories/README.md) | One story, produced |
+| Edit builder, sound effects, narration and frame checks | `tools/make_story.py`, `make_sfx.py`, `check_narration.py`, `check_frames.py` |
 | Word timings | `tools/word_timings.py` handles one long recording, not per-shot files yet |
 | Music | `tools/make_music.py` makes one fixed length |
 | Prompt writer, character descriptions, automatic eye areas, per-shot voice timing, action effects | Not built |

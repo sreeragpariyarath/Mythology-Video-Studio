@@ -34,4 +34,4 @@ The bird recording was described as made in Germany: listen for birds that sound
 python tools/make_sfx.py episodes/002-pundalik-vitthal/audio/sfx
 ```
 
-The bird and cricket cuts and the `story.json` entries were made by a temporary script; their results are in the episode folder.
+The bird and cricket cuts and the sound entries are listed in [edit.json](edit.json) and made by `python tools/make_story.py episodes/002-pundalik-vitthal`.
